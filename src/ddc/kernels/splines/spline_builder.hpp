@@ -37,6 +37,36 @@ enum class SplineSolver {
     LAPACK ///< Enum member to identify the LAPACK-based solver (direct method)
 };
 
+namespace detail {
+
+/**
+ * @brief Check whether two ChunkSpans defined on the same domain refer to the same memory.
+ *
+ * @param lhs A ChunkSpan.
+ * @param rhs A ChunkSpan, possibly with a different layout.
+ *
+ * @return true if every element of lhs is stored at the same address as the corresponding element of rhs.
+ */
+template <class ElementType, class SupportType, class LayoutLhs, class LayoutRhs, class MemorySpace>
+bool is_same_memory(
+        ddc::ChunkSpan<ElementType, SupportType, LayoutLhs, MemorySpace> const& lhs,
+        ddc::ChunkSpan<ElementType, SupportType, LayoutRhs, MemorySpace> const& rhs) noexcept
+{
+    if (!(lhs.domain() == rhs.domain()) || lhs.data_handle() != rhs.data_handle()) {
+        return false;
+    }
+    auto const lhs_mdspan = lhs.allocation_mdspan();
+    auto const rhs_mdspan = rhs.allocation_mdspan();
+    for (std::size_t r = 0; r < SupportType::rank(); ++r) {
+        if (lhs_mdspan.extent(r) > 1 && lhs_mdspan.stride(r) != rhs_mdspan.stride(r)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+} // namespace detail
+
 /**
  * @brief A class for creating a spline approximation of a function.
  *
@@ -516,6 +546,43 @@ public:
     }
 
     /**
+     * @brief Get the sub-span of the spline coefficients in which operator() stores the values of
+     * the function before solving the linear system in place.
+     *
+     * operator() starts by copying the values of the function into the coefficients. When the
+     * values passed to operator() are stored in the ChunkSpan returned by this function, this copy
+     * is skipped. This allows a caller to write the values directly into the coefficients and to
+     * build the spline without any additional storage for the values. Apart from this case, the
+     * values passed to operator() must not overlap with the coefficients.
+     *
+     * @param spline The coefficients of the spline, defined on
+     * SplineBuilder::batched_spline_domain.
+     *
+     * @return A ChunkSpan defined on the batched interpolation domain, aliasing a part of spline.
+     */
+    template <class ElementType, concepts::discrete_domain BatchedSplineDDom, class Layout>
+    auto vals_span_in_spline(
+            ddc::ChunkSpan<ElementType, BatchedSplineDDom, Layout, memory_space> const& spline)
+            const
+    {
+        using batched_interpolation_domain_type = ddc::replace_dim_of_t<
+                BatchedSplineDDom,
+                bsplines_type,
+                interpolation_discrete_dimension_type>;
+        batched_interpolation_domain_type const batched_interpolation_domain = ddc::replace_dim_of<
+                bsplines_type,
+                interpolation_discrete_dimension_type>(spline.domain(), interpolation_domain());
+        auto const vals_in_spline = spline[ddc::DiscreteDomain<bsplines_type>(
+                ddc::DiscreteElement<bsplines_type>(s_nbe_xmin + m_offset),
+                ddc::DiscreteVector<bsplines_type>(interpolation_domain().size()))];
+        return ddc::ChunkSpan<
+                ElementType,
+                batched_interpolation_domain_type,
+                typename decltype(vals_in_spline)::layout_type,
+                memory_space>(vals_in_spline.allocation_mdspan(), batched_interpolation_domain);
+    }
+
+    /**
      * @brief Compute a spline approximation of a function.
      *
      * Use the values of a function (defined on
@@ -527,6 +594,15 @@ public:
      * The spline approximation is stored as a ChunkSpan of coefficients
      * associated with B-splines.
      *
+     * The layouts of the coefficients, of the values and of the derivatives are independent.
+     * This makes it possible, for example, to compute the coefficients in a strided sub-span
+     * of a larger ChunkSpan.
+     *
+     * @tparam LayoutSpline The layout of the spline coefficients.
+     * @tparam LayoutVals The layout of the values of the function.
+     * @tparam BatchedInterpolationDDom The batched discrete domain on which the interpolation points are defined.
+     * @tparam LayoutDerivs The layout of the derivatives (defaults to LayoutVals when no derivatives are provided).
+     *
      * @param[out] spline The coefficients of the spline computed by this SplineBuilder.
      * @param[in] vals The values of the function on the interpolation mesh.
      * @param[in] derivs_xmin The values of the derivatives at the lower boundary
@@ -534,24 +610,28 @@ public:
      * @param[in] derivs_xmax The values of the derivatives at the upper boundary
      * (used only with SplineBuilderClosure::HERMITE upper closure relation).
      */
-    template <class Layout, class BatchedInterpolationDDom>
+    template <
+            class LayoutSpline,
+            class LayoutVals,
+            class BatchedInterpolationDDom,
+            class LayoutDerivs = LayoutVals>
     void operator()(
             ddc::ChunkSpan<
                     Real,
                     batched_spline_domain_type<BatchedInterpolationDDom>,
-                    Layout,
+                    LayoutSpline,
                     memory_space> spline,
-            ddc::ChunkSpan<Real const, BatchedInterpolationDDom, Layout, memory_space> vals,
+            ddc::ChunkSpan<Real const, BatchedInterpolationDDom, LayoutVals, memory_space> vals,
             std::optional<ddc::ChunkSpan<
                     Real const,
                     batched_derivs_domain_type<BatchedInterpolationDDom>,
-                    Layout,
+                    LayoutDerivs,
                     memory_space>> derivs_xmin
             = std::nullopt,
             std::optional<ddc::ChunkSpan<
                     Real const,
                     batched_derivs_domain_type<BatchedInterpolationDDom>,
-                    Layout,
+                    LayoutDerivs,
                     memory_space>> derivs_xmax
             = std::nullopt) const;
 
@@ -892,7 +972,7 @@ template <
         ddc::SplineBuilderClosure SBCLower,
         ddc::SplineBuilderClosure SBCUpper,
         SplineSolver Solver>
-template <class Layout, class BatchedInterpolationDDom>
+template <class LayoutSpline, class LayoutVals, class BatchedInterpolationDDom, class LayoutDerivs>
 void SplineBuilder<
         ExecSpace,
         MemorySpace,
@@ -905,18 +985,18 @@ operator()(
         ddc::ChunkSpan<
                 Real,
                 batched_spline_domain_type<BatchedInterpolationDDom>,
-                Layout,
+                LayoutSpline,
                 memory_space> spline,
-        ddc::ChunkSpan<Real const, BatchedInterpolationDDom, Layout, memory_space> vals,
+        ddc::ChunkSpan<Real const, BatchedInterpolationDDom, LayoutVals, memory_space> vals,
         std::optional<ddc::ChunkSpan<
                 Real const,
                 batched_derivs_domain_type<BatchedInterpolationDDom>,
-                Layout,
+                LayoutDerivs,
                 memory_space>> const derivs_xmin,
         std::optional<ddc::ChunkSpan<
                 Real const,
                 batched_derivs_domain_type<BatchedInterpolationDDom>,
-                Layout,
+                LayoutDerivs,
                 memory_space>> const derivs_xmax) const
 {
     auto const batched_interpolation_domain = vals.domain();
@@ -983,18 +1063,16 @@ operator()(
                     ddc::DiscreteElement<bsplines_type>(s_nbe_xmin),
                     ddc::DiscreteVector<bsplines_type>(m_offset))],
             0.);
-    // NOTE: We rely on Kokkos::deep_copy because ddc::parallel_deepcopy do not support
-    //       different domain-typed Chunks.
-    Kokkos::deep_copy(
-            exec_space(),
-            spline[ddc::DiscreteDomain<bsplines_type>(
-                           ddc::DiscreteElement<bsplines_type>(s_nbe_xmin + m_offset),
-                           ddc::DiscreteVector<bsplines_type>(static_cast<std::size_t>(
-                                   vals.domain()
-                                           .template extent<
-                                                   interpolation_discrete_dimension_type>())))]
-                    .allocation_kokkos_view(),
-            vals.allocation_kokkos_view());
+    // The copy is skipped if vals is already stored in spline (see vals_span_in_spline).
+    auto const vals_in_spline = vals_span_in_spline(spline);
+    if (!detail::is_same_memory(vals_in_spline.span_cview(), vals)) {
+        // NOTE: We rely on Kokkos::deep_copy because ddc::parallel_deepcopy do not support
+        //       different domain-typed Chunks.
+        Kokkos::deep_copy(
+                exec_space(),
+                vals_in_spline.allocation_kokkos_view(),
+                vals.allocation_kokkos_view());
+    }
 
 
 

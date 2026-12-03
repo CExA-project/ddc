@@ -129,8 +129,14 @@ ddc::DiscreteDomain<DDimBatch> large_batch_domain()
             DDimBatch>(ddc::DiscreteElement<DDimBatch>(0), ddc::DiscreteVector<DDimBatch>(8));
 }
 
-template <class ExecSpace, class... DDims>
-void fill_values(ExecSpace const& exec_space, auto const vals)
+template <class ExecSpace, class... DDims, class Layout>
+void fill_values(
+        ExecSpace const& exec_space,
+        ddc::ChunkSpan<
+                double,
+                ddc::DiscreteDomain<DDims..., DDimBatch>,
+                Layout,
+                typename ExecSpace::memory_space> const vals)
 {
     ddc::parallel_for_each(
             exec_space,

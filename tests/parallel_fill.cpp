@@ -51,11 +51,22 @@ TEST(ParallelFill, OneDimension)
     EXPECT_EQ(ddc::testing::count(Kokkos::DefaultExecutionSpace(), storage, 1), dom.size());
 }
 
-TEST(ParallelFill, TwoDimensions)
+TEST(ParallelFill, TwoDimensionsHostOnDevice)
+{
+    DDomXY const dom(lbound_x_y, nelems_x_y);
+    Kokkos::View<int*, Kokkos::HostSpace> const storage("storage", dom.size());
+    ddc::ChunkSpan const view(Kokkos::View<int**>(storage.data(), nelems_x, nelems_y), dom);
+
+    ddc::parallel_fill(view, 1);
+    EXPECT_EQ(ddc::testing::count(Kokkos::DefaultExecutionSpace(), storage, 1), dom.size());
+}
+
+TEST(ParallelFill, TwoDimensionsDeviceOnHost)
 {
     DDomXY const dom(lbound_x_y, nelems_x_y);
     Kokkos::View<int*> const storage("storage", dom.size());
-    ddc::ChunkSpan const view(Kokkos::View<int**>(storage.data(), nelems_x, nelems_y), dom);
+    ddc::ChunkSpan const
+            view(Kokkos::View<int**, Kokkos::HostSpace>(storage.data(), nelems_x, nelems_y), dom);
 
     ddc::parallel_fill(view, 1);
     EXPECT_EQ(ddc::testing::count(Kokkos::DefaultExecutionSpace(), storage, 1), dom.size());

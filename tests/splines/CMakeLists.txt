@@ -14,6 +14,7 @@ add_executable(
     splines_linear_problem.cpp
     spline_boundary_conditions.cpp
     spline_builder.cpp
+    spline_builder_layouts.cpp
     spline_traits.cpp
 )
 target_compile_features(splines_tests PRIVATE cxx_std_20)

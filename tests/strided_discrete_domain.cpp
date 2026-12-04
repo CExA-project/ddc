@@ -126,6 +126,21 @@ TEST(StridedDiscreteDomainTest, ConstructorFromStridedDiscreteDomains)
     EXPECT_EQ(dom_x_y_z.extents(), DVectXYZ(nelems_x, nelems_y, nelems_z));
 }
 
+TEST(StridedDiscreteDomainTest, ConstructorFromStridedDiscreteDomainsWith0D)
+{
+    ddc::StridedDiscreteDomain<> const dom_0d;
+    DDomXY const dom_x_y(lbound_x_y, nelems_x_y, strides_x_y);
+    DDomZ const dom_z(lbound_z, nelems_z, strides_z);
+
+    DDomXYZ const dom_x_y_z(dom_z, dom_0d, dom_x_y);
+    EXPECT_EQ(dom_x_y_z.front(), DElemXYZ(lbound_x, lbound_y, lbound_z));
+    EXPECT_EQ(dom_x_y_z.extents(), DVectXYZ(nelems_x, nelems_y, nelems_z));
+    EXPECT_EQ(dom_x_y_z.strides(), DVectXYZ(strides_x, strides_y, strides_z));
+
+    DDomXY const dom_x_y_bis(dom_0d, dom_x_y);
+    EXPECT_EQ(dom_x_y_bis, dom_x_y);
+}
+
 TEST(StridedDiscreteDomainTest, EmptyDomain)
 {
     DDomXY const dom_x_y = DDomXY();

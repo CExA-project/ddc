@@ -129,25 +129,40 @@ ddc::DiscreteDomain<DDimBatch> large_batch_domain()
             DDimBatch>(ddc::DiscreteElement<DDimBatch>(0), ddc::DiscreteVector<DDimBatch>(8));
 }
 
-template <class ExecSpace, class... DDims, class Layout>
+namespace detail {
+
+// Factor contributed by one dimension: 1 + b for the batch dimension,
+// cos(2*pi*x + b) for every other dimension.
+template <class DDim>
+KOKKOS_FUNCTION double fill_factor(
+        ddc::DiscreteElement<DDim> const e,
+        ddc::DiscreteElement<DDimBatch> const db)
+{
+    double const b = db.uid();
+    if constexpr (std::is_same_v<DDim, DDimBatch>) {
+        return 1. + b;
+    } else {
+        return Kokkos::cos(2 * Kokkos::numbers::pi * ddc::coordinate(e) + b);
+    }
+}
+
+} // namespace detail
+
+template <class ExecSpace, class... DDims, class Layout, class MemorySpace>
 void fill_values(
         ExecSpace const& exec_space,
-        ddc::ChunkSpan<
-                double,
-                ddc::DiscreteDomain<DDims..., DDimBatch>,
-                Layout,
-                typename ExecSpace::memory_space> const vals)
+        ddc::ChunkSpan<double, ddc::DiscreteDomain<DDims...>, Layout, MemorySpace> const vals)
 {
+    static_assert(
+            ddc::in_tags_v<DDimBatch, ddc::TypeSeq<DDims...>>,
+            "The domain must contain the batch dimension DDimBatch");
     ddc::parallel_for_each(
             exec_space,
             vals.domain(),
-            KOKKOS_LAMBDA(ddc::DiscreteElement<DDims..., DDimBatch> const e) {
-                double const b = ddc::DiscreteElement<DDimBatch>(e).uid();
-                double res = 1. + b;
-                ((res *= Kokkos::cos(
-                          2 * Kokkos::numbers::pi * ddc::coordinate(ddc::DiscreteElement<DDims>(e))
-                          + b)),
-                 ...);
+            KOKKOS_LAMBDA(ddc::DiscreteElement<DDims...> const e) {
+                ddc::DiscreteElement<DDimBatch> const db(e);
+                double res = 1.;
+                ((res *= detail::fill_factor(ddc::DiscreteElement<DDims>(e), db)), ...);
                 vals(e) = res;
             });
 }
@@ -181,7 +196,7 @@ void TestSplineBuilderStridedSpans()
     Builder1D<ExecSpace, MemorySpace, BSplines, DDim> const builder(dom);
 
     ddc::Chunk vals_alloc(dom, ddc::KokkosAllocator<double, MemorySpace>());
-    fill_values<ExecSpace, DDim>(exec_space, vals_alloc.span_view());
+    fill_values(exec_space, vals_alloc.span_view());
 
     ddc::Chunk spline_ref_alloc(
             builder.batched_spline_domain(dom),
@@ -223,7 +238,7 @@ void TestSplineBuilderInPlace()
     Builder1D<ExecSpace, MemorySpace, BSplines, DDim> const builder(dom);
 
     ddc::Chunk vals_alloc(dom, ddc::KokkosAllocator<double, MemorySpace>());
-    fill_values<ExecSpace, DDim>(exec_space, vals_alloc.span_view());
+    fill_values(exec_space, vals_alloc.span_view());
 
     ddc::Chunk spline_ref_alloc(
             builder.batched_spline_domain(dom),
@@ -235,7 +250,7 @@ void TestSplineBuilderInPlace()
             ddc::KokkosAllocator<double, MemorySpace>());
     auto const vals_in_spline = builder.vals_span_in_spline(spline_alloc.span_view());
     ASSERT_EQ(vals_in_spline.domain(), dom);
-    fill_values<ExecSpace, DDim>(exec_space, vals_in_spline);
+    fill_values(exec_space, vals_in_spline);
     builder(spline_alloc.span_view());
     expect_equal(spline_alloc.span_cview(), spline_ref_alloc.span_cview());
 }
@@ -255,7 +270,7 @@ void TestSplineBuilderInPlaceHermiteStrided()
     Builder1D<ExecSpace, MemorySpace, BSplinesZ, DDimZ> const builder(dom);
 
     ddc::Chunk vals_alloc(dom, ddc::KokkosAllocator<double, MemorySpace>());
-    fill_values<ExecSpace, DDimZ>(exec_space, vals_alloc.span_view());
+    fill_values(exec_space, vals_alloc.span_view());
 
     ddc::Chunk derivs_xmin_alloc(
             builder.batched_derivs_xmin_domain(dom),
@@ -330,7 +345,7 @@ void TestSplineBuilder2DMatchesSuccessive1DBuilds()
             builder_1.batched_spline_domain(dom));
 
     ddc::Chunk vals_alloc(dom, ddc::KokkosAllocator<double, MemorySpace>());
-    fill_values<ExecSpace, DDim1, DDim2>(exec_space, vals_alloc.span_view());
+    fill_values(exec_space, vals_alloc.span_view());
 
     ddc::Chunk spline1_alloc(
             builder_1.batched_spline_domain(dom),

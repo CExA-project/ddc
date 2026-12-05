@@ -32,6 +32,7 @@ spack:
   repos:
     builtin:
       tag: v2026.10.0
+    ddc: /data/spack-repo/spack_repo/ddc
   specs:
     - 'gcc@12'
     - 'benchmark@1.9 ~performance_counters'
@@ -42,6 +43,7 @@ spack:
     - 'kokkos-fft@2.0 host_backend=fftw-serial device_backend=cufft'
     - 'kokkos-kernels@5.2'
     - 'lapack'
+    - 'pantheonsim@0.2.1 +cuda'
     - 'paraconf@1.0'
     - 'pdi@1.11'
     - 'pdiplugin-decl-hdf5@1.11'
@@ -50,4 +52,5 @@ spack:
   view:
     default:
       root: .spack-env/view
-      exclude: ['gcc-runtime']
+      # pantheonsim's bin/ has nvcc and nvidia-smi drop-ins that must not shadow the real ones
+      exclude: ['gcc-runtime', 'pantheonsim']

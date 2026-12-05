@@ -50,4 +50,5 @@ jobs:
       - run: pip install numpy pylint~=4.0
       - name: Analysing the code with pylint
         run: |
-          pylint $(git ls-files '*.py' ':!benchmarks/splines_plot.py')
+          # Spack packages import Spack's own modules, which are not installed here
+          pylint $(git ls-files '*.py' ':!benchmarks/splines_plot.py' ':!docker/latest/spack-repo')

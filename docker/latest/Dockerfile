@@ -66,9 +66,22 @@ RUN chmod +x /bin/bash_run.sh \
       libcusolver-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
       libcusparse-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
       libnvjitlink-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      # headers the pantheonsim GPU simulator builds its CUDA libraries against
+      cuda-cupti-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      cuda-nvml-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      cuda-nvrtc-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      libnpp-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      libnvjpeg-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
       gcc-12 \
       gfortran-12 \
       g++-12 \
+      # pantheonsim looks for the CUPTI headers beside the other toolkit headers
+      && cuda_root=/usr/local/cuda-${CUDA_MAJOR_VERSION}.${CUDA_MINOR_VERSION} \
+      && for h in ${cuda_root}/extras/CUPTI/include/*.h \
+       ; do if [ -e "$h" ] && [ ! -e "${cuda_root}/include/${h##*/}" ] \
+          ; then ln -s "$h" "${cuda_root}/include/" \
+          ; fi \
+       ; done \
  ;; "hip") \
       apt-get install --yes --no-install-recommends \
       # libxml2 seems to be a missing dependency of rocm-hip-runtime
@@ -121,6 +134,7 @@ USER ci:ci
 WORKDIR /data
 
 COPY spack-env /data/spack-env
+COPY spack-repo /data/spack-repo
 RUN git clone --branch v1.2.0 --depth 1 https://github.com/spack/spack.git \
  && . /data/spack/share/spack/setup-env.sh \
  && spack env create ddc /data/spack-env/spack-${BACKEND}.yaml \

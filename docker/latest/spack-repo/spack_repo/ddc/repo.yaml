@@ -1,0 +1,9 @@
+# Copyright (C) The DDC development team, see COPYRIGHT.md file
+#
+# SPDX-License-Identifier: MIT
+
+---
+# Spack packages the docker images need that are not in Spack's builtin repo.
+repo:
+  namespace: 'ddc'
+  api: v2.0

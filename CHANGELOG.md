@@ -18,10 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 * Add `operator<<` for `ddc::DiscreteDomain` (front and back elements), `ddc::StridedDiscreteDomain` (front and back elements and strides) and `ddc::SparseDiscreteDomain` (extents and a non-exhaustive list of the elements of each dimension).
+* Add an overload of `ddc::SplineBuilder::operator()` without the values, which builds the spline in place: the values must already be stored in the coefficients, in the sub-span given by the new `ddc::SplineBuilder::vals_span_in_spline()`.
 
 ### Changed
 
 * `ddc::SplineBuilder2D` and `ddc::SplineBuilder3D` only allocate the temporary derivative buffers required by the Hermite boundary conditions if they are needed.
+* `ddc::SplineBuilder::operator()` accepts a layout for the spline coefficients different from the layout of the values and derivatives.
+* `ddc::SplineBuilder2D::operator()` computes the intermediate coefficients (along the first dimension) directly in the output coefficients, which removes a temporary allocation of the size of the coefficients.
 
 ### Deprecated
 

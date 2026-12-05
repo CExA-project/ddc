@@ -148,7 +148,7 @@ KOKKOS_FUNCTION double fill_factor(
 
 } // namespace detail
 
-template <class ExecSpace, class... DDims, class Layout, class MemorySpace>
+template <class ExecSpace, class Layout, class MemorySpace, class... DDims>
 void fill_values(
         ExecSpace const& exec_space,
         ddc::ChunkSpan<double, ddc::DiscreteDomain<DDims...>, Layout, MemorySpace> const vals)

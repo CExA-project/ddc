@@ -116,12 +116,12 @@ var NAVTREEINDEX =
 "classddc_1_1ChunkSpan.html#a5d05bb35b66833729574bdd4cc68f937",
 "classddc_1_1DiscreteVector.html#af8e0b6074c1b563ede2626d7e1503248",
 "classddc_1_1SparseDiscreteDomain.html#a0b8c9de95a86fe41f69f462133c1bf9d",
-"classddc_1_1SplineBuilder3D.html#a17b762611d4bad12a4153e613e010015",
-"classddc_1_1SplineEvaluator3D.html#a34acac0c85a62f94564e20bcd503c5a9",
-"classddc_1_1UniformBSplines_1_1Impl.html#a2dc314e17556001ffa98149ff99dbb73",
-"namespaceddc.html#a1493add32b8156d8a5dc132aa94b2bfd",
-"structddc_1_1ConstantExtrapolationRule.html#ac07df9edae807f3878c94a41d819d345",
-"structddc_1_1reducer_1_1prod.html#ae1ba997763c6577b8aaf36618bfbb72c"
+"classddc_1_1SplineBuilder3D.html#a047d8d6ab185cc58f9d3269655ddb5aa",
+"classddc_1_1SplineEvaluator3D.html#a2249e5b27491b6e146e5b056a0b4709a",
+"classddc_1_1UniformBSplines_1_1Impl.html#a1c48c1bf0141519e19b9ffa538a5a8c6",
+"namespaceddc.html#a0c621cc4a504cb9368d8e6ce080067e9",
+"structddc_1_1ConstantExtrapolationRule.html",
+"structddc_1_1reducer_1_1minmax.html#ac7e2f444247325daf8a8ef4030995c0f"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

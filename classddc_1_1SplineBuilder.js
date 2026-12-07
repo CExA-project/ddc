@@ -27,6 +27,8 @@ var classddc_1_1SplineBuilder =
     [ "batched_spline_domain", "classddc_1_1SplineBuilder.html#a78ca31fbbc647204ca526207bac42648", null ],
     [ "batched_derivs_xmin_domain", "classddc_1_1SplineBuilder.html#a938e7aba54edbbc0116989ef1f81358c", null ],
     [ "batched_derivs_xmax_domain", "classddc_1_1SplineBuilder.html#a2a5be64bbf11f12c15625bf41ea32e4a", null ],
-    [ "operator()", "classddc_1_1SplineBuilder.html#a8b630610bc47b347ea2246c6fab8cd09", null ],
+    [ "vals_span_in_spline", "classddc_1_1SplineBuilder.html#a4a78fefd6490267b49ba8c79d2cb571c", null ],
+    [ "operator()", "classddc_1_1SplineBuilder.html#a8432c2daa574c10bf8674d6f25573a62", null ],
+    [ "operator()", "classddc_1_1SplineBuilder.html#a1b6fb856f2a0d90962e34373c1f54df0", null ],
     [ "quadrature_coefficients", "classddc_1_1SplineBuilder.html#a03b89eec29b75a5004ab3f49324d9e67", null ]
 ];

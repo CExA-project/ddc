@@ -624,11 +624,9 @@ operator()(
     }
 
     // Spline1-approximate vals (to spline1)
-    ddc::Chunk spline1_alloc(
-            m_label + " > spline1 (ddc::SplineBuilder2D::operator())",
-            m_spline_builder1.batched_spline_domain(batched_interpolation_domain),
-            ddc::KokkosAllocator<Real, MemorySpace>());
-    ddc::ChunkSpan const spline1 = spline1_alloc.span_view();
+    // NOTE: spline1 is not allocated: it is stored in spline, exactly where m_spline_builder2
+    //       expects its input values, so that m_spline_builder2 then works in place.
+    auto const spline1 = m_spline_builder2.vals_span_in_spline(spline);
 
     m_spline_builder1(spline1, vals, derivs_min1, derivs_max1);
 
@@ -648,7 +646,8 @@ operator()(
     }
 
     // Spline2-approximate spline1
-    m_spline_builder2(spline, spline1.span_cview(), spline1_deriv_min_opt, spline1_deriv_max_opt);
+    // The values of m_spline_builder2 (spline1) are already in spline: build in place
+    m_spline_builder2(spline, spline1_deriv_min_opt, spline1_deriv_max_opt);
 }
 
 } // namespace ddc

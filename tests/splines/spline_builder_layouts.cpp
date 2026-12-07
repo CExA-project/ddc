@@ -119,14 +119,12 @@ ddc::DiscreteDomain<DDim> interpolation_domain()
 // Batch domain [2, 6) inside a "large" batch domain [0, 8)
 ddc::DiscreteDomain<DDimBatch> batch_domain()
 {
-    return ddc::DiscreteDomain<
-            DDimBatch>(ddc::DiscreteElement<DDimBatch>(2), ddc::DiscreteVector<DDimBatch>(4));
+    return {ddc::DiscreteElement<DDimBatch>(2), ddc::DiscreteVector<DDimBatch>(4)};
 }
 
 ddc::DiscreteDomain<DDimBatch> large_batch_domain()
 {
-    return ddc::DiscreteDomain<
-            DDimBatch>(ddc::DiscreteElement<DDimBatch>(0), ddc::DiscreteVector<DDimBatch>(8));
+    return {ddc::DiscreteElement<DDimBatch>(0), ddc::DiscreteVector<DDimBatch>(8)};
 }
 
 namespace detail {
@@ -363,6 +361,28 @@ void TestSplineBuilder2DMatchesSuccessive1DBuilds()
     expect_equal(spline_alloc.span_cview(), spline_ref_alloc.span_cview());
 }
 
+// With an empty batch, both overloads of operator() return without doing anything.
+template <class ExecSpace, class MemorySpace, class BSplines, class DDim>
+void TestSplineBuilderEmptyBatch()
+{
+    init_spaces();
+
+    ddc::DiscreteDomain<DDim, DDimBatch> const
+            dom(interpolation_domain<DDim>(),
+                ddc::DiscreteDomain<DDimBatch>(
+                        ddc::DiscreteElement<DDimBatch>(0),
+                        ddc::DiscreteVector<DDimBatch>(0)));
+
+    Builder1D<ExecSpace, MemorySpace, BSplines, DDim> const builder(dom);
+
+    ddc::Chunk const vals_alloc(dom, ddc::KokkosAllocator<double, MemorySpace>());
+    ddc::Chunk spline_alloc(
+            builder.batched_spline_domain(dom),
+            ddc::KokkosAllocator<double, MemorySpace>());
+    EXPECT_NO_THROW(builder(spline_alloc.span_view(), vals_alloc.span_cview()));
+    EXPECT_NO_THROW(builder(spline_alloc.span_view()));
+}
+
 } // namespace anonymous_namespace_workaround_spline_builder_layouts_cpp
 
 TEST(SplineBuilderLayoutsHost, StridedSpansPeriodic)
@@ -491,4 +511,22 @@ TEST(SplineBuilderLayoutsDevice, InPlaceHermiteStrided)
     TestSplineBuilderInPlaceHermiteStrided<
             Kokkos::DefaultExecutionSpace,
             Kokkos::DefaultExecutionSpace::memory_space>();
+}
+
+TEST(SplineBuilderLayoutsHost, EmptyBatch)
+{
+    TestSplineBuilderEmptyBatch<
+            Kokkos::DefaultHostExecutionSpace,
+            Kokkos::HostSpace,
+            BSplinesX,
+            DDimX>();
+}
+
+TEST(SplineBuilderLayoutsDevice, EmptyBatch)
+{
+    TestSplineBuilderEmptyBatch<
+            Kokkos::DefaultExecutionSpace,
+            Kokkos::DefaultExecutionSpace::memory_space,
+            BSplinesX,
+            DDimX>();
 }

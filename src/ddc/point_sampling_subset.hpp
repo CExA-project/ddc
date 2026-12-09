@@ -4,10 +4,9 @@
 
 #pragma once
 
+#include <cassert>
 #include <limits>
 #include <type_traits>
-
-#include <Kokkos_Core.hpp>
 
 #include "non_uniform_point_sampling.hpp"
 #include "real_type.hpp"

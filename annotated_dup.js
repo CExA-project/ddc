@@ -86,6 +86,7 @@ var annotated_dup =
       [ "ScopeGuard", "classddc_1_1ScopeGuard.html", "classddc_1_1ScopeGuard" ],
       [ "SparseDiscreteDomain", "classddc_1_1SparseDiscreteDomain.html", "classddc_1_1SparseDiscreteDomain" ],
       [ "SparseDiscreteDomain<>", "classddc_1_1SparseDiscreteDomain_3_4.html", "classddc_1_1SparseDiscreteDomain_3_4" ],
+      [ "SparseDiscreteDomainIterator", "structddc_1_1SparseDiscreteDomainIterator.html", "structddc_1_1SparseDiscreteDomainIterator" ],
       [ "SplineBuilder", "classddc_1_1SplineBuilder.html", "classddc_1_1SplineBuilder" ],
       [ "SplineBuilder2D", "classddc_1_1SplineBuilder2D.html", "classddc_1_1SplineBuilder2D" ],
       [ "SplineBuilder3D", "classddc_1_1SplineBuilder3D.html", "classddc_1_1SplineBuilder3D" ],

@@ -10,9 +10,10 @@ var searchData=
   ['parallel_5ftransform_5finclusive_5fscan_7',['parallel_transform_inclusive_scan',['../namespaceddc_1_1experimental.html#a647981d6a0c8d7391b7e6250795307bd',1,'ddc::experimental']]],
   ['parallel_5ftransform_5freduce_8',['parallel_transform_reduce',['../namespaceddc.html#a35958049c996ae6af7dc9bbeaeb8a05a',1,'ddc::parallel_transform_reduce(std::string const &amp;label, ExecSpace const &amp;execution_space, Support const &amp;domain, T neutral, BinaryReductionOp &amp;&amp;reduce, UnaryTransformOp &amp;&amp;transform) noexcept'],['../namespaceddc.html#a171c330e1c2f3ab203b2e1807ee5d256',1,'ddc::parallel_transform_reduce(ExecSpace const &amp;execution_space, Support const &amp;domain, T neutral, BinaryReductionOp &amp;&amp;reduce, UnaryTransformOp &amp;&amp;transform) noexcept'],['../namespaceddc.html#ad1b2be9f0994282dd8bffdc235165d4b',1,'ddc::parallel_transform_reduce(std::string const &amp;label, Support const &amp;domain, T neutral, BinaryReductionOp &amp;&amp;reduce, UnaryTransformOp &amp;&amp;transform) noexcept'],['../namespaceddc.html#a3141ff839615992a3c9c144bda702653',1,'ddc::parallel_transform_reduce(Support const &amp;domain, T neutral, BinaryReductionOp &amp;&amp;reduce, UnaryTransformOp &amp;&amp;transform) noexcept'],['../namespaceddc_1_1experimental.html#ae4eb46ee8c14dd042fdd15e9e970e31f',1,'ddc::experimental::parallel_transform_reduce()']]],
   ['pdievent_9',['pdievent',['../classddc_1_1PdiEvent.html#a1e12cf2d5971fa856d8abda63f9c56f8',1,'ddc::PdiEvent::PdiEvent(PdiEvent const &amp;rhs)=delete'],['../classddc_1_1PdiEvent.html#af2227852b65ab74db0de2ca2aae6d304',1,'ddc::PdiEvent::PdiEvent(PdiEvent &amp;&amp;rhs) noexcept=delete'],['../classddc_1_1PdiEvent.html#aa694ad4ce4952cade218bfa994f98258',1,'ddc::PdiEvent::PdiEvent(std::string const &amp;event_name)']]],
-  ['print_10',['print',['../namespaceddc.html#aa6fd39a90a53ff87a6e839a1f8156397',1,'ddc']]],
-  ['print_5fcontent_11',['print_content',['../namespaceddc.html#a43597abf7fbe2f49db6620a99dcf431c',1,'ddc']]],
-  ['print_5ffull_12',['print_full',['../namespaceddc.html#ad858b1fc9443e8b0ce8ee013380ccb0f',1,'ddc']]],
-  ['print_5ftype_5finfo_13',['print_type_info',['../namespaceddc.html#ae907362bd0bfe2f35fe0f71e35380996',1,'ddc']]],
-  ['prod_14',['prod',['../namespaceddc.html#aa559ea0e9e8d32a5114b06dabbc1544f',1,'ddc']]]
+  ['points_5fare_5fsubset_5fof_10',['points_are_subset_of',['../namespaceddc.html#a589129ac6aac185ffd3d90c493e3b0a8',1,'ddc']]],
+  ['print_11',['print',['../namespaceddc.html#aa6fd39a90a53ff87a6e839a1f8156397',1,'ddc']]],
+  ['print_5fcontent_12',['print_content',['../namespaceddc.html#a43597abf7fbe2f49db6620a99dcf431c',1,'ddc']]],
+  ['print_5ffull_13',['print_full',['../namespaceddc.html#ad858b1fc9443e8b0ce8ee013380ccb0f',1,'ddc']]],
+  ['print_5ftype_5finfo_14',['print_type_info',['../namespaceddc.html#ae907362bd0bfe2f35fe0f71e35380996',1,'ddc']]],
+  ['prod_15',['prod',['../namespaceddc.html#aa559ea0e9e8d32a5114b06dabbc1544f',1,'ddc']]]
 ];

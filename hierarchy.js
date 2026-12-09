@@ -100,6 +100,7 @@ var hierarchy =
     [ "ddc::ChunkSpan< ElementType, SupportType, LayoutStridedPolicy, MemorySpace >::Slicer< TypeSeq< DDims... > >", "structddc_1_1ChunkSpan_1_1Slicer_3_01TypeSeq_3_01DDims_8_8_8_01_4_01_4.html", null ],
     [ "ddc::SparseDiscreteDomain< DDims >", "classddc_1_1SparseDiscreteDomain.html", null ],
     [ "ddc::SparseDiscreteDomain<>", "classddc_1_1SparseDiscreteDomain_3_4.html", null ],
+    [ "ddc::SparseDiscreteDomainIterator< DDim >", "structddc_1_1SparseDiscreteDomainIterator.html", null ],
     [ "ddc::SplineBuilder< ExecSpace, MemorySpace, BSplines, InterpolationDDim, SBCLower, SBCUpper, Solver >", "classddc_1_1SplineBuilder.html", null ],
     [ "ddc::SplineBuilder2D< ExecSpace, MemorySpace, BSpline1, BSpline2, DDimI1, DDimI2, SBCLower1, SBCUpper1, SBCLower2, SBCUpper2, Solver >", "classddc_1_1SplineBuilder2D.html", null ],
     [ "ddc::SplineBuilder2D< ExecSpace, MemorySpace, BSpline2, BSpline3, DDimI2, DDimI3, SBCLower2, SBCUpper2, SBCLower3, SBCUpper3, Solver >", "classddc_1_1SplineBuilder2D.html", null ],

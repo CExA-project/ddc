@@ -40,7 +40,7 @@ var searchData=
   ['device_5ffor_5feach_37',['device_for_each',['../namespaceddc.html#af34fc7c90bdb6f3881bb8ea5ec6fb6eb',1,'ddc']]],
   ['device_5ftransform_5freduce_38',['device_transform_reduce',['../namespaceddc.html#a91da31335c65fa4b0776ca4c6c44160b',1,'ddc']]],
   ['deviceallocator_39',['DeviceAllocator',['../namespaceddc.html#a7e1a2cf32bc6b8aae8f98163fc2a2843',1,'ddc']]],
-  ['difference_5ftype_40',['difference_type',['../structddc_1_1DiscreteDomainIterator.html#aa628f55f4f3fd7466f94e50302623f51',1,'ddc::DiscreteDomainIterator::difference_type'],['../structddc_1_1StridedDiscreteDomainIterator.html#a907d9c0e74178591d8e798dc0b8de2b6',1,'ddc::StridedDiscreteDomainIterator::difference_type']]],
+  ['difference_5ftype_40',['difference_type',['../structddc_1_1DiscreteDomainIterator.html#aa628f55f4f3fd7466f94e50302623f51',1,'ddc::DiscreteDomainIterator::difference_type'],['../structddc_1_1SparseDiscreteDomainIterator.html#ab4d15451438aa00a44ecec47d13884be',1,'ddc::SparseDiscreteDomainIterator::difference_type'],['../structddc_1_1StridedDiscreteDomainIterator.html#a907d9c0e74178591d8e798dc0b8de2b6',1,'ddc::StridedDiscreteDomainIterator::difference_type']]],
   ['differences_20with_20the_20uniform_20problem_20resolution_41',['Differences with the uniform problem resolution',['../going_further.html#autotoc_md14',1,'']]],
   ['dimension_42',['dimension',['../first_steps.html#autotoc_md8',1,'Time dimension'],['../going_further.html#autotoc_md19',1,'Time dimension']]],
   ['dimension_20x_43',['dimension x',['../first_steps.html#autotoc_md6',1,'Dimension X'],['../going_further.html#autotoc_md17',1,'Dimension X']]],

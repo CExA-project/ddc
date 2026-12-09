@@ -298,6 +298,9 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classddc_1_1SparseDiscreteDomain_3_4.html">SparseDiscreteDomain&lt;&gt;</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structddc_1_1SparseDiscreteDomainIterator.html">SparseDiscreteDomainIterator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Random access iterator over the elements of a one-dimensional <code><a class="el" href="classddc_1_1SparseDiscreteDomain.html">SparseDiscreteDomain</a></code>.  <a href="structddc_1_1SparseDiscreteDomainIterator.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classddc_1_1SplineBuilder.html">SplineBuilder</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A class for creating a spline approximation of a function.  <a href="classddc_1_1SplineBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -848,6 +851,16 @@ requires (concepts::periodic_sampling&lt;<a class="el" href="namespaceddc.html#a
 <tr class="memitem:abab880b3196a8622663de7c6e0fc96fb"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">KOKKOS_FUNCTION</a> <a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceddc.html#abab880b3196a8622663de7c6e0fc96fb">step</a> () <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">noexcept</a></td></tr>
 <tr class="memdesc:abab880b3196a8622663de7c6e0fc96fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spacing step of the mesh.  <br /></td></tr>
 <tr class="separator:abab880b3196a8622663de7c6e0fc96fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a321233a3074db621cc2c5fce69561998" id="r_a321233a3074db621cc2c5fce69561998"><td class="memTemplParams" colspan="2">template&lt;detail::sorted_point_sampling_domain DDom, detail::sorted_point_sampling_domain ODDom&gt; <br />
+requires (detail::same_continuous_dimension&lt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">DDom</a>, <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">ODDom</a>&gt;)</td></tr>
+<tr class="memitem:a321233a3074db621cc2c5fce69561998"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">auto</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceddc.html#a321233a3074db621cc2c5fce69561998">find_first_point_not_in</a> (<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">DDom</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> &amp;domain, <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">ODDom</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> &amp;other, <a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">tol</a>=std::numeric_limits&lt; <a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a> &gt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">::epsilon</a>()) -&gt; <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">decltype</a>(domain.begin())</td></tr>
+<tr class="memdesc:a321233a3074db621cc2c5fce69561998"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the first point of <code>domain</code> whose coordinate does not match any coordinate of <code>other</code>.  <br /></td></tr>
+<tr class="separator:a321233a3074db621cc2c5fce69561998"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a589129ac6aac185ffd3d90c493e3b0a8" id="r_a589129ac6aac185ffd3d90c493e3b0a8"><td class="memTemplParams" colspan="2">template&lt;detail::sorted_point_sampling_domain DDom, detail::sorted_point_sampling_domain ODDom&gt; <br />
+requires (detail::same_continuous_dimension&lt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">DDom</a>, <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">ODDom</a>&gt;)</td></tr>
+<tr class="memitem:a589129ac6aac185ffd3d90c493e3b0a8"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">bool</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceddc.html#a589129ac6aac185ffd3d90c493e3b0a8">points_are_subset_of</a> (<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">DDom</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> &amp;domain, <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">ODDom</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> &amp;other, <a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">tol</a>=std::numeric_limits&lt; <a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a> &gt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">::epsilon</a>())</td></tr>
+<tr class="memdesc:a589129ac6aac185ffd3d90c493e3b0a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether all the points of <code>domain</code> match a point of <code>other</code>.  <br /></td></tr>
+<tr class="separator:a589129ac6aac185ffd3d90c493e3b0a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af7ce6f58f00fd9682ae8aaad63bd8245" id="r_af7ce6f58f00fd9682ae8aaad63bd8245"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structddc_1_1PrinterOptions.html">PrinterOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceddc.html#af7ce6f58f00fd9682ae8aaad63bd8245">set_print_options</a> (<a class="el" href="structddc_1_1PrinterOptions.html">PrinterOptions</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">options</a>=<a class="el" href="structddc_1_1PrinterOptions.html">PrinterOptions</a>())</td></tr>
 <tr class="memdesc:af7ce6f58f00fd9682ae8aaad63bd8245"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try to set the options for the printer, returns the old format (or the current format if the option passed are invalid).  <br /></td></tr>
 <tr class="separator:af7ce6f58f00fd9682ae8aaad63bd8245"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -6278,6 +6291,109 @@ template&lt;concepts::periodic_sampling DDim&gt; </div>
 
 </div>
 </div>
+<a id="a321233a3074db621cc2c5fce69561998" name="a321233a3074db621cc2c5fce69561998"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a321233a3074db621cc2c5fce69561998">&#9670;&#160;</a></span>find_first_point_not_in()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;detail::sorted_point_sampling_domain DDom, detail::sorted_point_sampling_domain ODDom&gt; <br />
+requires (detail::same_continuous_dimension&lt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">DDom</a>, <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">ODDom</a>&gt;)</div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">auto</a> ddc::find_first_point_not_in </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">DDom</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> &amp;&#160;</td>
+          <td class="paramname"><em>domain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">ODDom</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a>&#160;</td>
+          <td class="paramname"><em>tol</em> = <code>std::numeric_limits&lt;<a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a>&gt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">::epsilon</a>()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> -&gt; <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">decltype</a>(domain.begin())
+</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Find the first point of <code>domain</code> whose coordinate does not match any coordinate of <code>other</code>. </p>
+<p>Two coordinates <code>x</code> and <code>y</code> are considered to match if <code>|x - y| &lt;= tol</code>. Both domains must be one-dimensional (<code><a class="el" href="classddc_1_1DiscreteDomain.html">ddc::DiscreteDomain</a></code>, <code><a class="el" href="classddc_1_1StridedDiscreteDomain.html">ddc::StridedDiscreteDomain</a></code> or <code><a class="el" href="classddc_1_1SparseDiscreteDomain.html">ddc::SparseDiscreteDomain</a></code>, possibly of different kinds) and defined on point samplings of the same continuous dimension with sorted coordinates (<code><a class="el" href="classddc_1_1UniformPointSampling.html" title="UniformPointSampling models a uniform discretization of the provided continuous dimension.">ddc::UniformPointSampling</a></code> or <code><a class="el" href="classddc_1_1NonUniformPointSampling.html" title="NonUniformPointSampling models a non-uniform discretization of the CDim segment .">ddc::NonUniformPointSampling</a></code>). The elements of each domain are expected to be iterated in increasing order (positive strides, sorted sparse elements), which allows a single pass over both domains, i.e. a complexity of O(domain.size() + other.size()).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>The domain whose points are looked for in <code>other</code>. </td></tr>
+    <tr><td class="paramname">other</td><td>The domain in which the points of <code>domain</code> are looked for. </td></tr>
+    <tr><td class="paramname">tol</td><td>The absolute tolerance used to compare coordinates, must be non-negative. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An iterator to the first element of <code>domain</code> that has no match in <code>other</code>, or <code>domain.end()</code> if all the points of <code>domain</code> are found in <code>other</code>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="point__sampling__subset_8hpp_source.html#l00060">60</a> of file <a class="el" href="point__sampling__subset_8hpp_source.html">point_sampling_subset.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a589129ac6aac185ffd3d90c493e3b0a8" name="a589129ac6aac185ffd3d90c493e3b0a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a589129ac6aac185ffd3d90c493e3b0a8">&#9670;&#160;</a></span>points_are_subset_of()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;detail::sorted_point_sampling_domain DDom, detail::sorted_point_sampling_domain ODDom&gt; <br />
+requires (detail::same_continuous_dimension&lt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">DDom</a>, <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">ODDom</a>&gt;)</div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">bool</a> ddc::points_are_subset_of </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">DDom</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> &amp;&#160;</td>
+          <td class="paramname"><em>domain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">ODDom</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a> <a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">const</a>&#160;</td>
+          <td class="paramname"><em>tol</em> = <code>std::numeric_limits&lt;<a class="el" href="namespaceddc.html#ab25c16a5ce1c3230941216a27acb684f">Real</a>&gt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024db3d">::epsilon</a>()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check whether all the points of <code>domain</code> match a point of <code>other</code>. </p>
+<p>Two coordinates <code>x</code> and <code>y</code> are considered to match if <code>|x - y| &lt;= tol</code>. See <code><a class="el" href="namespaceddc.html#a321233a3074db621cc2c5fce69561998" title="Find the first point of domain whose coordinate does not match any coordinate of other.">ddc::find_first_point_not_in</a></code> for the requirements on the domains.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>The domain whose points are looked for in <code>other</code>. </td></tr>
+    <tr><td class="paramname">other</td><td>The domain in which the points of <code>domain</code> are looked for. </td></tr>
+    <tr><td class="paramname">tol</td><td>The absolute tolerance used to compare coordinates, must be non-negative. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if every point of <code>domain</code> has a match in <code>other</code>, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="point__sampling__subset_8hpp_source.html#l00095">95</a> of file <a class="el" href="point__sampling__subset_8hpp_source.html">point_sampling_subset.hpp</a>.</p>
+
+</div>
+</div>
 <a id="af7ce6f58f00fd9682ae8aaad63bd8245" name="af7ce6f58f00fd9682ae8aaad63bd8245"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af7ce6f58f00fd9682ae8aaad63bd8245">&#9670;&#160;</a></span>set_print_options()</h2>
 
@@ -6516,7 +6632,7 @@ template&lt;concepts::discrete_dimension... QueryDDims, concepts::discrete_dimen
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00505">505</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00653">653</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>
@@ -6556,7 +6672,7 @@ template&lt;concepts::discrete_dimension... DDimsA, concepts::discrete_dimension
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00531">531</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00679">679</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>
@@ -6595,7 +6711,7 @@ template&lt;concepts::discrete_dimension... DDimsB, concepts::discrete_dimension
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The discrete domain without DDimsB dimensions </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00546">546</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00694">694</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>
@@ -6635,7 +6751,7 @@ template&lt;concepts::discrete_dimension DDim1, concepts::discrete_dimension DDi
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00587">587</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00735">735</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>
@@ -6665,7 +6781,7 @@ template&lt;concepts::discrete_dimension... QueryDDims, concepts::discrete_dimen
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00606">606</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00754">754</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>
@@ -6695,7 +6811,7 @@ template&lt;concepts::discrete_dimension... QueryDDims, concepts::discrete_dimen
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00613">613</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00761">761</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>
@@ -6725,7 +6841,7 @@ template&lt;concepts::discrete_dimension... QueryDDims, concepts::discrete_dimen
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00620">620</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00768">768</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>
@@ -6761,7 +6877,7 @@ template&lt;concepts::discrete_dimension... DDims&gt; </div>
 <p>The extents are displayed, followed by a non-exhaustive list of the elements of each dimension: all of them for small dimensions, otherwise only the first and last ones.</p>
 <p>For example <code><a class="el" href="classddc_1_1SparseDiscreteDomain.html">SparseDiscreteDomain</a>(extents=(2, 3), elements=[[1, 4], [3, 5, 9]])</code>, <code><a class="el" href="classddc_1_1SparseDiscreteDomain.html">SparseDiscreteDomain</a>(extents=(100), elements=[[0, 2, 4, ..., 194, 196, 198]])</code>, or <code>SparseDiscreteDomain(empty)</code> if the domain contains no element. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00646">646</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00794">794</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>
@@ -8122,7 +8238,7 @@ template&lt;<a class="el" href="namespaceddc.html#a70f12a43ed0afbc092f4e974b024d
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00041">41</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__discrete__domain_8hpp_source.html#l00044">44</a> of file <a class="el" href="sparse__discrete__domain_8hpp_source.html">sparse_discrete_domain.hpp</a>.</p>
 
 </div>
 </div>

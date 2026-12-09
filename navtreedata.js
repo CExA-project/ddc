@@ -120,8 +120,8 @@ var NAVTREEINDEX =
 "classddc_1_1SplineEvaluator3D.html#a2249e5b27491b6e146e5b056a0b4709a",
 "classddc_1_1UniformBSplines_1_1Impl.html#a1c48c1bf0141519e19b9ffa538a5a8c6",
 "namespaceddc.html#a0c621cc4a504cb9368d8e6ce080067e9",
-"structddc_1_1ConstantExtrapolationRule.html",
-"structddc_1_1reducer_1_1minmax.html#ac7e2f444247325daf8a8ef4030995c0f"
+"structddc_1_1ChunkSpan_1_1Slicer_3_01TypeSeq_3_01DDims_8_8_8_01_4_01_4.html#ab1a13960943c2eeef6b906f7867219bd",
+"structddc_1_1is__uniform__bsplines.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

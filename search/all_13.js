@@ -16,12 +16,13 @@ var searchData=
   ['periodicextrapolationrule_13',['PeriodicExtrapolationRule',['../structddc_1_1PeriodicExtrapolationRule.html',1,'ddc']]],
   ['periodicsampling_14',['PeriodicSampling',['../classddc_1_1PeriodicSampling.html',1,'ddc']]],
   ['pointer_5ftype_15',['pointer_type',['../namespaceddc.html#add19ae83e32eaba2f1069e730470e047',1,'ddc::chunk_traits']]],
-  ['print_16',['print',['../namespaceddc.html#aa6fd39a90a53ff87a6e839a1f8156397',1,'ddc']]],
-  ['print_5fcontent_17',['print_content',['../namespaceddc.html#a43597abf7fbe2f49db6620a99dcf431c',1,'ddc']]],
-  ['print_5ffull_18',['print_full',['../namespaceddc.html#ad858b1fc9443e8b0ce8ee013380ccb0f',1,'ddc']]],
-  ['print_5ftype_5finfo_19',['print_type_info',['../namespaceddc.html#ae907362bd0bfe2f35fe0f71e35380996',1,'ddc']]],
-  ['printeroptions_20',['PrinterOptions',['../structddc_1_1PrinterOptions.html',1,'ddc']]],
-  ['problem_20resolution_21',['Differences with the uniform problem resolution',['../going_further.html#autotoc_md14',1,'']]],
-  ['prod_22',['prod',['../namespaceddc.html#aa559ea0e9e8d32a5114b06dabbc1544f',1,'ddc::prod()'],['../structddc_1_1reducer_1_1prod.html',1,'ddc::reducer::prod&lt; T &gt;']]],
-  ['public_20targets_20and_20headers_23',['Public targets and headers',['../cmake_integration.html#autotoc_md29',1,'']]]
+  ['points_5fare_5fsubset_5fof_16',['points_are_subset_of',['../namespaceddc.html#a589129ac6aac185ffd3d90c493e3b0a8',1,'ddc']]],
+  ['print_17',['print',['../namespaceddc.html#aa6fd39a90a53ff87a6e839a1f8156397',1,'ddc']]],
+  ['print_5fcontent_18',['print_content',['../namespaceddc.html#a43597abf7fbe2f49db6620a99dcf431c',1,'ddc']]],
+  ['print_5ffull_19',['print_full',['../namespaceddc.html#ad858b1fc9443e8b0ce8ee013380ccb0f',1,'ddc']]],
+  ['print_5ftype_5finfo_20',['print_type_info',['../namespaceddc.html#ae907362bd0bfe2f35fe0f71e35380996',1,'ddc']]],
+  ['printeroptions_21',['PrinterOptions',['../structddc_1_1PrinterOptions.html',1,'ddc']]],
+  ['problem_20resolution_22',['Differences with the uniform problem resolution',['../going_further.html#autotoc_md14',1,'']]],
+  ['prod_23',['prod',['../namespaceddc.html#aa559ea0e9e8d32a5114b06dabbc1544f',1,'ddc::prod()'],['../structddc_1_1reducer_1_1prod.html',1,'ddc::reducer::prod&lt; T &gt;']]],
+  ['public_20targets_20and_20headers_24',['Public targets and headers',['../cmake_integration.html#autotoc_md29',1,'']]]
 ];

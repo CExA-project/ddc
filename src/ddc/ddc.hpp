@@ -66,6 +66,7 @@ namespace ddc {
 #include "discrete_vector.hpp"
 #include "non_uniform_point_sampling.hpp"
 #include "periodic_sampling.hpp"
+#include "point_sampling_subset.hpp"
 #include "sparse_discrete_domain.hpp"
 #include "strided_discrete_domain.hpp"
 #include "trivial_space.hpp"

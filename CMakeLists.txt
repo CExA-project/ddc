@@ -117,6 +117,7 @@ target_sources(
                 src/ddc/parallel_transform_reduce.hpp
                 src/ddc/parallel_transform_scan.hpp
                 src/ddc/periodic_sampling.hpp
+                src/ddc/point_sampling_subset.hpp
                 src/ddc/print.hpp
                 src/ddc/real_type.hpp
                 src/ddc/reducer.hpp

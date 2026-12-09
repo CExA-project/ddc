@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Add `operator<<` for `ddc::DiscreteDomain` (front and back elements), `ddc::StridedDiscreteDomain` (front and back elements and strides) and `ddc::SparseDiscreteDomain` (extents and a non-exhaustive list of the elements of each dimension).
 * Add an overload of `ddc::SplineBuilder::operator()` without the values, which builds the spline in place: the values must already be stored in the coefficients, in the sub-span given by the new `ddc::SplineBuilder::vals_span_in_spline()`.
+* Add `ddc::SparseDiscreteDomainIterator`, the iterator type of one-dimensional `ddc::SparseDiscreteDomain`.
+* Add `ddc::find_first_point_not_in` and `ddc::points_are_subset_of` to check whether the points of a one-dimensional domain (`ddc::DiscreteDomain`, `ddc::StridedDiscreteDomain` or `ddc::SparseDiscreteDomain`) based on a uniform or non-uniform point sampling are found, up to a tolerance, in another one, see <https://github.com/CExA-project/ddc/issues/1282>
 
 ### Changed
 
@@ -33,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 * Fix `ddc::SplineBuilder3D` requiring cross-derivatives when Hermite boundary conditions are used in fewer than 3 dimensions, see <https://github.com/CExA-project/ddc/issues/1280>
+* Fix the iterators and `operator[]` of a one-dimensional `ddc::SparseDiscreteDomain` giving the underlying integer instead of a `ddc::DiscreteElement`, unlike the other domains.
 
 ### Dependency requirements
 

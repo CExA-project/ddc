@@ -43,6 +43,7 @@ add_executable(
     parallel_transform_reduce.cpp
     parallel_transform_scan.cpp
     periodic_sampling.cpp
+    point_sampling_subset.cpp
     print.cpp
     reducer.cpp
     relocatable_device_code.cpp

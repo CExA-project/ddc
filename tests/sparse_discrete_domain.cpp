@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
+#include <algorithm>
 #include <sstream>
 
 #include <ddc/ddc.hpp>
@@ -336,4 +337,38 @@ TEST(SparseDiscreteDomainTest, PrintEmpty)
     std::stringstream ss;
     ss << DDomXY(Kokkos::View<DElemX*, Kokkos::SharedSpace>("", 0), view_y);
     EXPECT_EQ(ss.str(), "SparseDiscreteDomain(empty)");
+}
+
+TEST(SparseDiscreteDomainTest, Iterator)
+{
+    Kokkos::View<DElemX*, Kokkos::SharedSpace> const view_x("view_x", 3);
+    view_x(0) = lbound_x + 1;
+    view_x(1) = lbound_x + 4;
+    view_x(2) = lbound_x + 6;
+    DDomX const dom_x(view_x);
+    EXPECT_TRUE(std::random_access_iterator<decltype(dom_x.begin())>);
+    EXPECT_TRUE((std::is_same_v<decltype(*dom_x.begin()), DElemX>));
+    EXPECT_TRUE((std::is_same_v<decltype(dom_x[0]), DElemX>));
+    EXPECT_EQ(dom_x.end() - dom_x.begin(), 3);
+    EXPECT_EQ(dom_x.cend() - dom_x.cbegin(), 3);
+    std::vector<DElemX> elements;
+    for (DElemX const ix : dom_x) {
+        elements.push_back(ix);
+    }
+    EXPECT_EQ(elements, (std::vector<DElemX> {lbound_x + 1, lbound_x + 4, lbound_x + 6}));
+    auto it = dom_x.begin();
+    EXPECT_EQ(*it, lbound_x + 1);
+    EXPECT_EQ(*++it, lbound_x + 4);
+    EXPECT_EQ(*it++, lbound_x + 4);
+    EXPECT_EQ(*it, lbound_x + 6);
+    EXPECT_EQ(*--it, lbound_x + 4);
+    EXPECT_EQ(it[1], lbound_x + 6);
+    EXPECT_EQ(*(it + 1), lbound_x + 6);
+    EXPECT_EQ(*(1 + it), lbound_x + 6);
+    EXPECT_EQ(*(it - 1), lbound_x + 1);
+    EXPECT_LT(dom_x.begin(), it);
+    EXPECT_GT(dom_x.end(), it);
+    EXPECT_EQ(dom_x[0], lbound_x + 1);
+    EXPECT_EQ(dom_x[2], lbound_x + 6);
+    EXPECT_EQ(*std::ranges::find(dom_x, lbound_x + 4), lbound_x + 4);
 }

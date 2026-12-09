@@ -24,6 +24,9 @@
 
 namespace ddc {
 
+template <concepts::discrete_dimension DDim>
+struct SparseDiscreteDomainIterator;
+
 template <concepts::discrete_dimension... DDims>
 class SparseDiscreteDomain;
 
@@ -324,28 +327,30 @@ public:
         requires(sizeof...(DDims) == 1)
     {
         using DDim0 = std::tuple_element_t<0, std::tuple<DDims...>>;
-        return get<DDim0>(m_views).data();
+        return SparseDiscreteDomainIterator<DDim0>(get<DDim0>(m_views).data());
     }
 
     KOKKOS_FUNCTION auto end() const
         requires(sizeof...(DDims) == 1)
     {
         using DDim0 = std::tuple_element_t<0, std::tuple<DDims...>>;
-        return get<DDim0>(m_views).data() + get<DDim0>(m_views).size();
+        return SparseDiscreteDomainIterator<DDim0>(
+                get<DDim0>(m_views).data() + get<DDim0>(m_views).size());
     }
 
     KOKKOS_FUNCTION auto cbegin() const
         requires(sizeof...(DDims) == 1)
     {
         using DDim0 = std::tuple_element_t<0, std::tuple<DDims...>>;
-        return get<DDim0>(m_views).data();
+        return SparseDiscreteDomainIterator<DDim0>(get<DDim0>(m_views).data());
     }
 
     KOKKOS_FUNCTION auto cend() const
         requires(sizeof...(DDims) == 1)
     {
         using DDim0 = std::tuple_element_t<0, std::tuple<DDims...>>;
-        return get<DDim0>(m_views).data() + get<DDim0>(m_views).size();
+        return SparseDiscreteDomainIterator<DDim0>(
+                get<DDim0>(m_views).data() + get<DDim0>(m_views).size());
     }
 
     KOKKOS_FUNCTION constexpr decltype(auto) operator[](std::size_t n)
@@ -498,6 +503,149 @@ public:
     KOKKOS_FUNCTION constexpr explicit operator bool()
     {
         return true;
+    }
+};
+
+/// Random access iterator over the elements of a one-dimensional `SparseDiscreteDomain`.
+template <concepts::discrete_dimension DDim>
+struct SparseDiscreteDomainIterator
+{
+private:
+    DiscreteElementType const* m_ptr = nullptr;
+
+public:
+    using iterator_category = std::random_access_iterator_tag;
+
+    using value_type = DiscreteElement<DDim>;
+
+    using difference_type = std::ptrdiff_t;
+
+    KOKKOS_DEFAULTED_FUNCTION SparseDiscreteDomainIterator() = default;
+
+    KOKKOS_FUNCTION constexpr explicit SparseDiscreteDomainIterator(DiscreteElementType const* ptr)
+        : m_ptr(ptr)
+    {
+    }
+
+    KOKKOS_FUNCTION constexpr DiscreteElement<DDim> operator*() const noexcept
+    {
+        return DiscreteElement<DDim>(*m_ptr);
+    }
+
+    KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator& operator++()
+    {
+        ++m_ptr;
+        return *this;
+    }
+
+    KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator operator++(int)
+    {
+        auto tmp = *this;
+        ++*this;
+        return tmp;
+    }
+
+    KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator& operator--()
+    {
+        --m_ptr;
+        return *this;
+    }
+
+    KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator operator--(int)
+    {
+        auto tmp = *this;
+        --*this;
+        return tmp;
+    }
+
+    KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator& operator+=(difference_type n)
+    {
+        m_ptr += n;
+        return *this;
+    }
+
+    KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator& operator-=(difference_type n)
+    {
+        m_ptr -= n;
+        return *this;
+    }
+
+    KOKKOS_FUNCTION constexpr DiscreteElement<DDim> operator[](difference_type n) const
+    {
+        return DiscreteElement<DDim>(m_ptr[n]);
+    }
+
+    friend KOKKOS_FUNCTION constexpr bool operator==(
+            SparseDiscreteDomainIterator const& xx,
+            SparseDiscreteDomainIterator const& yy)
+    {
+        return xx.m_ptr == yy.m_ptr;
+    }
+
+#if !defined(__cpp_impl_three_way_comparison) || __cpp_impl_three_way_comparison < 201902L
+    // In C++20, `a!=b` shall be automatically translated by the compiler to `!(a==b)`
+    friend KOKKOS_FUNCTION constexpr bool operator!=(
+            SparseDiscreteDomainIterator const& xx,
+            SparseDiscreteDomainIterator const& yy)
+    {
+        return xx.m_ptr != yy.m_ptr;
+    }
+#endif
+
+    friend KOKKOS_FUNCTION constexpr bool operator<(
+            SparseDiscreteDomainIterator const& xx,
+            SparseDiscreteDomainIterator const& yy)
+    {
+        return xx.m_ptr < yy.m_ptr;
+    }
+
+    friend KOKKOS_FUNCTION constexpr bool operator>(
+            SparseDiscreteDomainIterator const& xx,
+            SparseDiscreteDomainIterator const& yy)
+    {
+        return yy < xx;
+    }
+
+    friend KOKKOS_FUNCTION constexpr bool operator<=(
+            SparseDiscreteDomainIterator const& xx,
+            SparseDiscreteDomainIterator const& yy)
+    {
+        return !(yy < xx);
+    }
+
+    friend KOKKOS_FUNCTION constexpr bool operator>=(
+            SparseDiscreteDomainIterator const& xx,
+            SparseDiscreteDomainIterator const& yy)
+    {
+        return !(xx < yy);
+    }
+
+    friend KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator operator+(
+            SparseDiscreteDomainIterator i,
+            difference_type n)
+    {
+        return i += n;
+    }
+
+    friend KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator operator+(
+            difference_type n,
+            SparseDiscreteDomainIterator i)
+    {
+        return i += n;
+    }
+
+    friend KOKKOS_FUNCTION constexpr SparseDiscreteDomainIterator operator-(
+            SparseDiscreteDomainIterator i,
+            difference_type n)
+    {
+        return i -= n;
+    }
+
+    friend KOKKOS_FUNCTION constexpr difference_type operator-(
+            SparseDiscreteDomainIterator const& xx,
+            SparseDiscreteDomainIterator const& yy)
+    {
+        return xx.m_ptr - yy.m_ptr;
     }
 };
 

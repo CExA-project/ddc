@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: MIT
 
 #include <algorithm>
+#include <cstddef>
+#include <ranges>
 #include <sstream>
+#include <type_traits>
+#include <vector>
 
 #include <ddc/ddc.hpp>
 

@@ -17,18 +17,18 @@ spack:
         - '~mpi'
         - '~fortran'
     c:
-      require: 'gcc@13'
+      require: 'gcc@15'
     cxx:
-      require: 'gcc@13'
+      require: 'gcc@15'
     fortran:
-      require: 'gcc@13'
+      require: 'gcc@15'
     lapack:
       require: 'openblas@0.3'
   repos:
     builtin:
-      tag: v2026.10.0
+      tag: v2026.10.1
   specs:
-    - 'gcc@13'
+    - 'gcc@15'
     - 'cmake@4.4'
     - 'ginkgo@1.11'
     - 'kokkos@5.2'

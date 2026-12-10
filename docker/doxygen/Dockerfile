@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-FROM ubuntu:noble@sha256:186072bba1b2f436cbb91ef2567abca677337cfc786c86e107d25b7072feef0c
+FROM ubuntu:resolute@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 LABEL "org.opencontainers.image.source"="https://github.com/CExA-project/ddc"
 
@@ -57,7 +57,7 @@ USER ci:ci
 WORKDIR /data
 
 COPY spack-env /data/spack-env
-RUN git clone --branch v1.2.0 --depth 1 https://github.com/spack/spack.git \
+RUN git clone --branch v1.2.2 --depth 1 https://github.com/spack/spack.git \
  && . /data/spack/share/spack/setup-env.sh \
  && spack env create ddc /data/spack-env/spack-cpu.yaml \
  && spack --env ddc repo update \

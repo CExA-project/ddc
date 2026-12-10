@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Add an overload of `ddc::SplineBuilder::operator()` without the values, which builds the spline in place: the values must already be stored in the coefficients, in the sub-span given by the new `ddc::SplineBuilder::vals_span_in_spline()`.
 * Add `ddc::SparseDiscreteDomainIterator`, the iterator type of one-dimensional `ddc::SparseDiscreteDomain`.
 * Add `ddc::find_first_point_not_in` and `ddc::points_are_subset_of` to check whether the points of a one-dimensional domain (`ddc::DiscreteDomain`, `ddc::StridedDiscreteDomain` or `ddc::SparseDiscreteDomain`) based on a uniform or non-uniform point sampling are found, up to a tolerance, in another one, see <https://github.com/CExA-project/ddc/issues/1282>
+* Add the free function `ddc::nearest_point_from` to get the `ddc::DiscreteElement` of a uniform or non-uniform point sampling whose coordinate is the nearest to a given `ddc::Coordinate`, see <https://github.com/CExA-project/ddc/issues/1060>
 
 ### Changed
 

@@ -78,3 +78,24 @@ TEST(UniformPointSamplingTest, Attributes)
     EXPECT_EQ(ddc::distance_at_left(point_ix), step);
     EXPECT_EQ(ddc::distance_at_right(point_ix), step);
 }
+
+TEST(UniformPointSamplingTest, NearestPointFrom)
+{
+    // Points: -1, -0.5, 0, 0.5, ..., 3.5
+    ddc::DiscreteDomain<DDimX> const ddom_x = ddc::init_discrete_space<DDimX>(
+            DDimX::init<DDimX>(origin, ddc::Coordinate<DimX>(3.5), ddc::DiscreteVector<DDimX>(10)));
+    // Mesh points
+    for (ddc::DiscreteElement<DDimX> const ix : ddom_x) {
+        EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::coordinate(ix)), ix);
+    }
+    ddc::DiscreteElement<DDimX> const ix0 = ddom_x.front();
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(-0.9)), ix0);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(-0.1)), ix0 + 2);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.1)), ix0 + 2);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.3)), ix0 + 3);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(3.4)), ix0 + 9);
+    // Equidistant from two points: the lowest index is returned
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(-0.75)), ix0);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.25)), ix0 + 2);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(3.25)), ix0 + 8);
+}

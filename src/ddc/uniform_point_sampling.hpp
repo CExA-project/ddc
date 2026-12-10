@@ -272,6 +272,25 @@ KOKKOS_FUNCTION Real step() noexcept
     return discrete_space<DDim>().step();
 }
 
+/** @brief Find the mesh index whose position is the nearest to a position in the continuous dimension
+ *
+ * If `x` is equidistant from two mesh points, the one with the lowest index is returned.
+ *
+ * @pre `x` belongs to the segment \f$[a, b]\f$ used to initialize the discrete dimension
+ * @param x the position in the continuous dimension
+ * @return the discrete element of the mesh point the nearest to `x`
+ */
+template <concepts::uniform_point_sampling DDim>
+KOKKOS_FUNCTION DiscreteElement<DDim> nearest_point_from(
+        Coordinate<typename DDim::continuous_dimension_type> const& x)
+{
+    KOKKOS_ASSERT(x >= origin<DDim>())
+    Real const distance_in_steps = Real(x - origin<DDim>()) / step<DDim>();
+    return front<DDim>()
+           + DiscreteVector<DDim>(static_cast<DiscreteVectorElement>(
+                   Kokkos::ceil(distance_in_steps - static_cast<Real>(0.5))));
+}
+
 template <concepts::uniform_point_sampling DDim>
 KOKKOS_FUNCTION Coordinate<typename DDim::continuous_dimension_type> distance_at_left(
         DiscreteElement<DDim>)

@@ -1,5 +1,7 @@
 <map id="ddc::is_spline_builder2d&lt; SplineBuilder2D&lt; ExecSpace, MemorySpace, BSpline1, BSpline2, DDimI1, DDimI2, SBCLower1, SBCUpper1, SBCLower2, SBCUpper2, Solver &gt; &gt;" name="ddc::is_spline_builder2d&lt; SplineBuilder2D&lt; ExecSpace, MemorySpace, BSpline1, BSpline2, DDimI1, DDimI2, SBCLower1, SBCUpper1, SBCLower2, SBCUpper2, Solver &gt; &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,119,296,243"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="99,5,203,71"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,84,153,118,148,118,148,84"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,117,277,236"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,5,131,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,80,119,117,113,117,101,85"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="154,5,245,69"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,81,168,118,164,115,179,85"/>
 </map>

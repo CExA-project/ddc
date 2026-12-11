@@ -1,3 +1,13 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classddc_1_1SplineEvaluator3D.html" title="A class to evaluate, differentiate or integrate a 3D spline function." alt="" coords="5,5,369,133"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,131,149,156"/>
+<area shape="rect" id="Node000001" href="$structddc_1_1is__non__uniform__bsplines.html" title=" " alt="" coords="229,5,368,44"/>
+<area shape="poly" id="edge89_Node000000_Node000001" title=" " alt="" coords="102,119,144,85,195,53,231,40,227,44,198,58,147,89,105,122"/>
+<area shape="rect" id="Node000002" href="$structddc_1_1is__non__uniform__point__sampling.html" title=" " alt="" coords="225,68,372,107"/>
+<area shape="poly" id="edge90_Node000000_Node000002" title=" " alt="" coords="143,124,226,104,222,108,145,129"/>
+<area shape="rect" id="Node000003" href="$structddc_1_1is__periodic__sampling.html" title=" " alt="" coords="197,131,400,156"/>
+<area shape="poly" id="edge91_Node000000_Node000003" title=" " alt="" coords="164,141,199,142,194,144,165,146"/>
+<area shape="rect" id="Node000004" href="$structddc_1_1is__uniform__bsplines.html" title=" " alt="" coords="200,180,397,205"/>
+<area shape="poly" id="edge92_Node000000_Node000004" title=" " alt="" coords="151,157,242,179,237,181,150,162"/>
+<area shape="rect" id="Node000005" href="$structddc_1_1is__uniform__point__sampling.html" title=" " alt="" coords="226,229,371,268"/>
+<area shape="poly" id="edge93_Node000000_Node000005" title=" " alt="" coords="109,162,151,189,198,214,230,229,224,229,196,219,148,194,108,168"/>
 </map>

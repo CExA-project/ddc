@@ -1,5 +1,7 @@
 <map id="ddc::is_spline_evaluator&lt; SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines &gt;, ddc::TypeSeq&lt; EvaluationDDim &gt;, ddc::TypeSeq&lt; LowerExtrapolationRule, UpperExtrapolationRule &gt; &gt; &gt;" name="ddc::is_spline_evaluator&lt; SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines &gt;, ddc::TypeSeq&lt; EvaluationDDim &gt;, ddc::TypeSeq&lt; LowerExtrapolationRule, UpperExtrapolationRule &gt; &gt; &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,119,308,257"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="105,5,209,71"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,84,159,118,154,118,154,84"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,117,278,250"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="35,5,131,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,80,118,117,112,117,100,85"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="155,5,246,69"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,81,170,118,166,116,181,85"/>
 </map>

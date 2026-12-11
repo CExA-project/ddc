@@ -1,5 +1,5 @@
 <map id="ddc::Deriv&lt; CDim &gt;" name="ddc::Deriv&lt; CDim &gt;">
-<area shape="rect" id="Node000001" title="A templated struct representing a discrete dimension storing the derivatives of a function along a co..." alt="" coords="17,119,163,184"/>
-<area shape="rect" id="Node000002" href="$structddc_1_1DiscreteDimension.html" title=" " alt="" coords="5,5,175,71"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,84,93,119,87,119,87,84"/>
+<area shape="rect" id="Node000001" title="A templated struct representing a discrete dimension storing the derivatives of a function along a co..." alt="" coords="17,117,144,180"/>
+<area shape="rect" id="Node000002" href="$structddc_1_1DiscreteDimension.html" title=" " alt="" coords="5,5,156,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,82,83,118,78,116,79,86"/>
 </map>

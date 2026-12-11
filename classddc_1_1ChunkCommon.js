@@ -1,8 +1,8 @@
 var classddc_1_1ChunkCommon =
 [
     [ "discrete_domain_type", "classddc_1_1ChunkCommon.html#ae4f91045ac9c1f000c445ca9e737373a", null ],
-    [ "allocation_mdspan_type", "classddc_1_1ChunkCommon.html#a3a5572f5cdf3593338ad02864e68a367", null ],
-    [ "const_allocation_mdspan_type", "classddc_1_1ChunkCommon.html#a2c32334f535229d4b0324492cd77b188", null ],
+    [ "allocation_mdspan_type", "classddc_1_1ChunkCommon.html#a866a5d3391be41c11376a885b41b48c2", null ],
+    [ "const_allocation_mdspan_type", "classddc_1_1ChunkCommon.html#a3ae8a6f900ddd4cb348e361afc500779", null ],
     [ "discrete_element_type", "classddc_1_1ChunkCommon.html#a0e196c307b7f0426816f31fb7d379822", null ],
     [ "discrete_vector_type", "classddc_1_1ChunkCommon.html#af808abd7453aebfe10e4581383515301", null ],
     [ "extents_type", "classddc_1_1ChunkCommon.html#a7487faefcd1a6195f1bdaf1074af4890", null ],

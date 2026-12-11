@@ -1,5 +1,7 @@
 <map id="ddc::is_discrete_element&lt; DiscreteElement&lt; Tags... &gt; &gt;" name="ddc::is_discrete_element&lt; DiscreteElement&lt; Tags... &gt; &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,119,228,199"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="65,5,169,71"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,85,119,118,114,118,114,85"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="14,117,210,194"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,102,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,79,96,117,91,117,75,84"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="126,5,216,69"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,80,133,118,129,115,147,83"/>
 </map>

@@ -1,5 +1,11 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,275,60"/>
-<area shape="rect" id="Node000001" href="$classddc_1_1DiscreteVector.html" title="A DiscreteVector is a vector in the discrete dimension." alt="" coords="323,13,471,53"/>
-<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="289,30,322,30,322,35,289,35"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,82,249,135"/>
+<area shape="rect" id="Node000001" href="$classddc_1_1DiscreteVector.html" title=" " alt="" coords="305,5,441,44"/>
+<area shape="poly" id="edge6_Node000000_Node000001" title=" " alt="" coords="219,74,316,43,311,46,221,79"/>
+<area shape="rect" id="Node000002" href="$classddc_1_1DiscreteVector.html" title=" " alt="" coords="297,68,449,93"/>
+<area shape="poly" id="edge7_Node000000_Node000002" title=" " alt="" coords="263,90,299,89,294,90,265,96"/>
+<area shape="rect" id="Node000003" href="$classddc_1_1DiscreteVector.html" title=" " alt="" coords="305,117,441,156"/>
+<area shape="poly" id="edge8_Node000000_Node000003" title=" " alt="" coords="264,122,307,129,302,129,265,127"/>
+<area shape="rect" id="Node000004" href="$classddc_1_1DiscreteVector.html" title="A DiscreteVector is a vector in the discrete dimension." alt="" coords="305,180,441,219"/>
+<area shape="poly" id="edge9_Node000000_Node000004" title=" " alt="" coords="215,138,321,179,315,180,214,143"/>
 </map>

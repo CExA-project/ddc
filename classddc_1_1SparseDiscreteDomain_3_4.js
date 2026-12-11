@@ -18,5 +18,11 @@ var classddc_1_1SparseDiscreteDomain_3_4 =
     [ "remove", "classddc_1_1SparseDiscreteDomain_3_4.html#a0a713f84dc74757aa3b1c8287d16ae95", null ],
     [ "operator()", "classddc_1_1SparseDiscreteDomain_3_4.html#a19d6b414f841884c0f93a357517f3059", null ],
     [ "operator bool", "classddc_1_1SparseDiscreteDomain_3_4.html#ab2a48b86b7919fc41e8d58eef0380202", null ],
+    [ "extent", "classddc_1_1SparseDiscreteDomain.html#af9bb8fed571a5ecfcd4e49a363974974", null ],
+    [ "begin", "classddc_1_1SparseDiscreteDomain.html#aec1de30d14c668cc0291f9bd5f994908", null ],
+    [ "end", "classddc_1_1SparseDiscreteDomain.html#a4104c9432abfad7164353cca23f2625f", null ],
+    [ "cbegin", "classddc_1_1SparseDiscreteDomain.html#a3417c9261e4ad158e3842d57cdfaa138", null ],
+    [ "cend", "classddc_1_1SparseDiscreteDomain.html#a6d6cde7afc7543fcd0f8486913df28fc", null ],
+    [ "operator[]", "classddc_1_1SparseDiscreteDomain.html#a8ff37afaa946e2d86b467ffd7516e1b9", null ],
     [ "SparseDiscreteDomain", "classddc_1_1SparseDiscreteDomain_3_4.html#adbf20e7b332f93bded029800e16d1743", null ]
 ];

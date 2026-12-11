@@ -19,5 +19,11 @@ var classddc_1_1StridedDiscreteDomain_3_4 =
     [ "remove", "classddc_1_1StridedDiscreteDomain_3_4.html#a1c5c08c5ca3304b9ee9a15bc8e2a7302", null ],
     [ "operator()", "classddc_1_1StridedDiscreteDomain_3_4.html#ac24dd29f10eb4e9191e404fddb2fd4bc", null ],
     [ "operator bool", "classddc_1_1StridedDiscreteDomain_3_4.html#aa454559e81b5d820e09abef53edaaf5b", null ],
+    [ "extent", "classddc_1_1StridedDiscreteDomain.html#a21df158fcd3ae8ba70cc4782367f6def", null ],
+    [ "begin", "classddc_1_1StridedDiscreteDomain.html#a062e8449149eb5ba4360408c86285ae3", null ],
+    [ "end", "classddc_1_1StridedDiscreteDomain.html#a6a3d0658f57b24aa6a53447469a16d2b", null ],
+    [ "cbegin", "classddc_1_1StridedDiscreteDomain.html#a7dffa90a41dfd8bf3f392969bff4e39a", null ],
+    [ "cend", "classddc_1_1StridedDiscreteDomain.html#a0cea3f1efd14a9eb5aa085073bf8dd26", null ],
+    [ "operator[]", "classddc_1_1StridedDiscreteDomain.html#a7c2ed37af7a8430cc92627111af1b540", null ],
     [ "StridedDiscreteDomain", "classddc_1_1StridedDiscreteDomain_3_4.html#a7b9b460fe2610f68a2e932d93dcaec26", null ]
 ];

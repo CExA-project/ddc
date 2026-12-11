@@ -9,7 +9,7 @@ var classddc_1_1SplineEvaluator =
     [ "batched_evaluation_domain_type", "classddc_1_1SplineEvaluator.html#a7d3555f3f99b161bd820e4fdc4187bf9", null ],
     [ "spline_domain_type", "classddc_1_1SplineEvaluator.html#ab855c902d10a501dd27cffc94cfa8679", null ],
     [ "batch_domain_type", "classddc_1_1SplineEvaluator.html#a662831c41ac8de1817ae9d6bac6dfa87", null ],
-    [ "batched_spline_domain_type", "classddc_1_1SplineEvaluator.html#a23c065dcd57dd01137a42fb65846cc53", null ],
+    [ "batched_spline_domain_type", "classddc_1_1SplineEvaluator.html#ae1743ac7aa8db44f3fb8184e38f9eeae", null ],
     [ "lower_extrapolation_rule_type", "classddc_1_1SplineEvaluator.html#ade4f6dd144fca7df75505581fd8157c2", null ],
     [ "upper_extrapolation_rule_type", "classddc_1_1SplineEvaluator.html#abc686d4f32888defc8a424b5a7fe3dcd", null ],
     [ "SplineEvaluator", "classddc_1_1SplineEvaluator.html#a62f206a145004528641edb3f7b9b7749", null ],

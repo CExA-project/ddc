@@ -1,7 +1,47 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,37,203,77"/>
-<area shape="rect" id="Node000001" href="$classddc_1_1DiscreteVector.html" title=" " alt="" coords="251,5,399,45"/>
-<area shape="poly" id="edge4_Node000000_Node000001" title=" " alt="" coords="216,38,250,33,250,39,217,44"/>
-<area shape="rect" id="Node000002" href="$classddc_1_1DiscreteVector.html" title=" " alt="" coords="251,69,399,109"/>
-<area shape="poly" id="edge5_Node000000_Node000002" title=" " alt="" coords="217,71,250,76,250,81,216,76"/>
+<area shape="rect" id="Node000000" href="$structddc_1_1DiscreteDimension.html" title=" " alt="" coords="45,319,207,344"/>
+<area shape="rect" id="Node000001" href="$structddc_1_1Deriv.html" title=" " alt="" coords="351,243,507,281"/>
+<area shape="poly" id="edge10_Node000000_Node000001" title=" " alt="" coords="197,313,294,290,352,278,348,281,295,295,199,317"/>
+<area shape="rect" id="Node000002" href="$classddc_1_1NonUniformPointSampling.html" title=" " alt="" coords="295,5,563,44"/>
+<area shape="poly" id="edge11_Node000000_Node000002" title=" " alt="" coords="139,304,221,161,264,91,293,53,315,42,311,46,296,57,268,94,225,163,144,307"/>
+<area shape="rect" id="Node000004" href="$classddc_1_1NonUniformPointSampling.html" title=" " alt="" coords="318,68,540,107"/>
+<area shape="poly" id="edge12_Node000000_Node000004" title=" " alt="" coords="138,304,161,262,196,211,240,159,266,136,293,116,320,104,316,108,296,120,269,140,244,163,200,214,166,265,142,307"/>
+<area shape="rect" id="Node000008" href="$classddc_1_1UniformPointSampling.html" title=" " alt="" coords="339,305,519,358"/>
+<area shape="poly" id="edge14_Node000000_Node000008" title=" " alt="" coords="221,329,341,330,336,333,223,334"/>
+<area shape="rect" id="Node000010" href="$classddc_1_1UniformPointSampling.html" title=" " alt="" coords="318,381,540,420"/>
+<area shape="poly" id="edge15_Node000000_Node000010" title=" " alt="" coords="198,345,295,367,344,380,339,382,294,373,199,350"/>
+<area shape="rect" id="Node000014" href="$structddc_1_1Deriv.html" title="A templated struct representing a discrete dimension storing the derivatives of a function along a co..." alt="" coords="360,194,498,218"/>
+<area shape="poly" id="edge17_Node000000_Node000014" title=" " alt="" coords="154,307,216,266,254,245,294,227,361,212,357,215,296,233,257,250,219,271,158,311"/>
+<area shape="rect" id="Node000015" href="$classddc_1_1NonUniformBSplines.html" title="The type of a non&#45;uniform 1D spline basis (B&#45;spline)." alt="" coords="343,507,515,545"/>
+<area shape="poly" id="edge18_Node000000_Node000015" title=" " alt="" coords="218,347,248,367,262,383,269,399,273,432,277,463,284,478,296,492,318,506,345,518,340,518,316,511,293,496,279,480,272,464,268,432,264,401,257,386,245,371,218,353"/>
+<area shape="rect" id="Node000006" href="$classddc_1_1NonUniformPointSampling.html" title="NonUniformPointSampling models a non&#45;uniform discretization of the CDim segment ." alt="" coords="327,131,531,169"/>
+<area shape="poly" id="edge19_Node000000_Node000006" title=" " alt="" coords="145,306,207,242,248,208,293,180,328,167,324,171,296,184,251,213,211,246,149,309"/>
+<area shape="rect" id="Node000017" href="$classddc_1_1PeriodicSampling.html" title="PeriodicSampling models a periodic discretization of the provided continuous dimension." alt="" coords="354,569,504,608"/>
+<area shape="poly" id="edge21_Node000000_Node000017" title=" " alt="" coords="220,347,249,367,266,391,273,415,274,440,273,464,271,487,272,510,280,533,297,555,323,573,356,585,351,585,321,577,293,559,275,535,267,511,265,487,267,463,269,440,268,416,261,393,245,371,221,352"/>
+<area shape="rect" id="Node000019" href="$classddc_1_1UniformBSplines.html" title="The type of a uniform 1D spline basis (B&#45;spline)." alt="" coords="354,632,504,671"/>
+<area shape="poly" id="edge22_Node000000_Node000019" title=" " alt="" coords="220,347,249,367,270,399,278,432,277,464,272,495,268,526,267,557,276,587,297,617,323,636,356,649,350,648,320,641,293,621,271,590,262,558,262,526,267,495,272,463,272,432,265,401,245,370,221,352"/>
+<area shape="rect" id="Node000012" href="$classddc_1_1UniformPointSampling.html" title="UniformPointSampling models a uniform discretization of the provided continuous dimension." alt="" coords="339,444,519,483"/>
+<area shape="poly" id="edge23_Node000000_Node000012" title=" " alt="" coords="208,346,248,367,264,383,273,399,281,415,296,429,341,450,336,451,293,434,277,418,268,402,260,386,245,371,208,352"/>
+<area shape="rect" id="Node000005" href="$structddc_1_1NonUniformBsplinesKnots.html" title=" " alt="" coords="611,75,847,100"/>
+<area shape="poly" id="edge13_Node000004_Node000005" title=" " alt="" coords="554,85,613,86,608,88,556,90"/>
+<area shape="rect" id="Node000011" href="$structddc_1_1UniformBsplinesKnots.html" title=" " alt="" coords="623,388,835,413"/>
+<area shape="poly" id="edge16_Node000010_Node000011" title=" " alt="" coords="554,398,625,400,620,401,555,403"/>
+<area shape="rect" id="Node000007" href="$structddc_1_1NonUniformBsplinesKnots.html" title=" " alt="" coords="627,131,831,169"/>
+<area shape="poly" id="edge20_Node000006_Node000007" title=" " alt="" coords="546,147,629,149,624,151,548,153"/>
+<area shape="rect" id="Node000013" href="$structddc_1_1UniformBsplinesKnots.html" title=" " alt="" coords="639,444,819,483"/>
+<area shape="poly" id="edge24_Node000012_Node000013" title=" " alt="" coords="534,461,641,463,636,464,535,466"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="5,514,247,538"/>
+<area shape="poly" id="edge25_Node000016_Node000015" title=" " alt="" coords="262,523,345,525,340,527,263,529"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="31,68,221,107"/>
+<area shape="poly" id="edge26_Node000003_Node000002" title=" " alt="" coords="234,62,334,43,330,46,237,67"/>
+<area shape="poly" id="edge27_Node000003_Node000004" title=" " alt="" coords="235,85,320,86,316,89,238,90"/>
+<area shape="poly" id="edge28_Node000003_Node000006" title=" " alt="" coords="235,107,334,129,330,131,237,112"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="16,576,236,601"/>
+<area shape="poly" id="edge29_Node000018_Node000017" title=" " alt="" coords="251,586,356,588,351,589,252,591"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="17,639,235,664"/>
+<area shape="poly" id="edge30_Node000020_Node000019" title=" " alt="" coords="251,649,356,651,351,652,251,654"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="43,381,209,420"/>
+<area shape="poly" id="edge31_Node000009_Node000008" title=" " alt="" coords="223,376,341,350,336,354,225,381"/>
+<area shape="poly" id="edge32_Node000009_Node000010" title=" " alt="" coords="223,398,320,399,315,402,225,403"/>
+<area shape="poly" id="edge33_Node000009_Node000012" title=" " alt="" coords="224,418,341,443,336,446,224,423"/>
 </map>

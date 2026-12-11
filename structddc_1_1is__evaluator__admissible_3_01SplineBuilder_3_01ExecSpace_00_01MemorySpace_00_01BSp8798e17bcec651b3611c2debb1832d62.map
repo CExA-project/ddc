@@ -1,5 +1,7 @@
 <map id="ddc::is_evaluator_admissible&lt; SplineBuilder&lt; ExecSpace, MemorySpace, BSplines, DDim, SBCLower, SBCUpper, Solver &gt;, SplineEvaluator&lt; ExecSpace, MemorySpace, BSplines, DDim, LowerExtrapolationRule, UpperExtrapolationRule &gt; &gt;" name="ddc::is_evaluator_admissible&lt; SplineBuilder&lt; ExecSpace, MemorySpace, BSplines, DDim, SBCLower, SBCUpper, Solver &gt;, SplineEvaluator&lt; ExecSpace, MemorySpace, BSplines, DDim, LowerExtrapolationRule, UpperExtrapolationRule &gt; &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,119,360,272"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="131,5,235,71"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,84,185,118,180,118,180,84"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,117,325,264"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="58,5,155,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,80,140,117,135,117,123,85"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="178,5,269,69"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,80,195,119,191,116,205,85"/>
 </map>

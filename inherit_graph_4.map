@@ -1,5 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classddc_1_1ChunkCommon.html" title=" " alt="" coords="5,5,244,60"/>
-<area shape="rect" id="Node000001" href="$classddc_1_1ChunkSpan.html" title=" " alt="" coords="292,5,539,60"/>
-<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="258,30,292,30,292,35,258,35"/>
+<area shape="rect" id="Node000000" href="$classddc_1_1ChunkCommon.html" title=" " alt="" coords="5,44,224,97"/>
+<area shape="rect" id="Node000001" href="$classddc_1_1ChunkSpan.html" title=" " alt="" coords="272,5,497,58"/>
+<area shape="poly" id="edge4_Node000000_Node000001" title=" " alt="" coords="239,50,274,47,269,49,240,55"/>
+<area shape="rect" id="Node000002" href="$classddc_1_1ChunkSpan.html" title=" " alt="" coords="272,83,497,135"/>
+<area shape="poly" id="edge5_Node000000_Node000002" title=" " alt="" coords="239,86,274,93,268,93,239,91"/>
 </map>

@@ -1,7 +1,7 @@
 <map id="ddc::NonUniformBSplines&lt; CDim, D, Periodic &gt;" name="ddc::NonUniformBSplines&lt; CDim, D, Periodic &gt;">
-<area shape="rect" id="Node000001" title="The type of a non&#45;uniform 1D spline basis (B&#45;spline)." alt="" coords="163,119,343,239"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,263,71"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,80,204,116,200,120,168,83"/>
-<area shape="rect" id="Node000003" href="$structddc_1_1DiscreteDimension.html" title=" " alt="" coords="287,5,456,71"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="337,83,306,120,302,116,333,80"/>
+<area shape="rect" id="Node000001" title="The type of a non&#45;uniform 1D spline basis (B&#45;spline)." alt="" coords="146,117,308,233"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,236,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,78,186,117,180,117,153,83"/>
+<area shape="rect" id="Node000003" href="$structddc_1_1DiscreteDimension.html" title=" " alt="" coords="260,5,411,69"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="304,79,274,119,271,115,300,82"/>
 </map>

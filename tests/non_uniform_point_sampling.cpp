@@ -145,3 +145,30 @@ TEST_F(NonUniformPointSampling, Attributes)
     EXPECT_EQ(ddc::distance_at_left(point_ix), m_vector_points_x[2] - m_vector_points_x[1]);
     EXPECT_EQ(ddc::distance_at_right(point_ix), m_vector_points_x[3] - m_vector_points_x[2]);
 }
+
+TEST_F(NonUniformPointSampling, NearestPointFrom)
+{
+    ddc::DiscreteDomain<DDimX> const ddom_x
+            = ddc::init_discrete_space<DDimX>(DDimX::init<DDimX>(m_vector_points_x));
+    ddc::DiscreteElement<DDimX> const ix0 = ddom_x.front();
+    // Mesh points
+    for (ddc::DiscreteElement<DDimX> const ix : ddom_x) {
+        EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::coordinate(ix)), ix);
+    }
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(point_rx), point_ix);
+    // Inside the mesh
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.12)), ix0);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.18)), ix0 + 1);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.22)), ix0 + 1);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.28)), ix0 + 2);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.33)), ix0 + 2);
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(ddc::Coordinate<DimX>(0.37)), ix0 + 3);
+}
+
+TEST_F(NonUniformPointSampling, NearestPointFromSinglePoint)
+{
+    ddc::Coordinate<DimX> const point_x = m_vector_points_x.front();
+    ddc::DiscreteDomain<DDimX> const ddom_x = ddc::init_discrete_space<DDimX>(
+            DDimX::init<DDimX>(std::vector<ddc::Coordinate<DimX>> {point_x}));
+    EXPECT_EQ(ddc::nearest_point_from<DDimX>(point_x), ddom_x.front());
+}

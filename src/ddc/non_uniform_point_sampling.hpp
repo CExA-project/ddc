@@ -225,6 +225,37 @@ KOKKOS_FUNCTION Coordinate<typename DDim::continuous_dimension_type> coordinate(
     return discrete_space<DDim>().coordinate(c);
 }
 
+/** @brief Find the mesh index whose position is the nearest to a position in the continuous dimension
+ *
+ * If `x` is equidistant from two mesh points, the one with the lowest index is returned.
+ * The complexity is logarithmic in the number of points.
+ *
+ * @pre `x` belongs to the segment between the first and the last points of the mesh
+ * @param x the position in the continuous dimension
+ * @return the discrete element of the mesh point the nearest to `x`
+ */
+template <concepts::non_uniform_point_sampling DDim>
+KOKKOS_FUNCTION DiscreteElement<DDim> nearest_point_from(
+        Coordinate<typename DDim::continuous_dimension_type> const& x)
+{
+    auto const& ddim = discrete_space<DDim>();
+    KOKKOS_ASSERT(ddim.size() > 0)
+    DiscreteElement<DDim> left = ddim.front();
+    DiscreteElement<DDim> right = left + DiscreteVector<DDim>(ddim.size() - 1);
+    KOKKOS_ASSERT(ddim.coordinate(left) <= x && x <= ddim.coordinate(right))
+    // Dichotomy keeping the invariant `coordinate(left) <= x <= coordinate(right)`
+    while ((right - left).value() > 1) {
+        DiscreteElement<DDim> const middle
+                = left + DiscreteVector<DDim>((right - left).value() / 2);
+        if (ddim.coordinate(middle) <= x) {
+            left = middle;
+        } else {
+            right = middle;
+        }
+    }
+    return (x - ddim.coordinate(left) <= ddim.coordinate(right) - x) ? left : right;
+}
+
 template <concepts::non_uniform_point_sampling DDim>
 KOKKOS_FUNCTION Coordinate<typename DDim::continuous_dimension_type> distance_at_left(
         DiscreteElement<DDim> i)

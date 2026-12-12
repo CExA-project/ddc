@@ -7,11 +7,10 @@ FROM ubuntu:noble@sha256:186072bba1b2f436cbb91ef2567abca677337cfc786c86e107d25b7
 LABEL "org.opencontainers.image.source"="https://github.com/CExA-project/ddc"
 
 ARG BACKEND
-ARG AMDGPU_VERSION=6.4.3
 ARG CUDA_MAJOR_VERSION=12
 ARG CUDA_MINOR_VERSION=9
 ARG LLVM_VERSION=22
-ARG ROCM_VERSION=6.4.3
+ARG ROCM_VERSION=7.1.1
 
 COPY bash_run.sh /bin/
 ENV BASH_ENV=/etc/profile
@@ -37,7 +36,7 @@ RUN chmod +x /bin/bash_run.sh \
  && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/apt.llvm.org.asc] http://apt.llvm.org/noble/ llvm-toolchain-noble-${LLVM_VERSION} main" > /etc/apt/sources.list.d/llvm.list \
  && case "x${BACKEND}" in \
     "xhip") \
-      echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/amdgpu/${AMDGPU_VERSION}/ubuntu noble main" > /etc/apt/sources.list.d/amdgpu.list \
+      echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/graphics/${ROCM_VERSION}/ubuntu noble main" > /etc/apt/sources.list.d/rocm-graphics.list \
       && echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/rocm/apt/${ROCM_VERSION} noble main" > /etc/apt/sources.list.d/rocm.list \
       && wget --quiet --output-document=- https://repo.radeon.com/rocm/rocm.gpg.key | gpg --dearmor --output /etc/apt/keyrings/rocm.gpg \
       && echo -e "Package: *\nPin: release o=repo.radeon.com\nPin-Priority: 600" > /etc/apt/preferences.d/rocm-pin-600 \
@@ -66,9 +65,22 @@ RUN chmod +x /bin/bash_run.sh \
       libcusolver-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
       libcusparse-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
       libnvjitlink-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      # headers the pantheonsim GPU simulator builds its CUDA libraries against
+      cuda-cupti-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      cuda-nvml-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      cuda-nvrtc-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      libnpp-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
+      libnvjpeg-dev-${CUDA_MAJOR_VERSION}-${CUDA_MINOR_VERSION} \
       gcc-12 \
       gfortran-12 \
       g++-12 \
+      # pantheonsim looks for the CUPTI headers beside the other toolkit headers
+      && cuda_root=/usr/local/cuda-${CUDA_MAJOR_VERSION}.${CUDA_MINOR_VERSION} \
+      && for h in ${cuda_root}/extras/CUPTI/include/*.h \
+       ; do if [ -e "$h" ] && [ ! -e "${cuda_root}/include/${h##*/}" ] \
+          ; then ln -s "$h" "${cuda_root}/include/" \
+          ; fi \
+       ; done \
  ;; "hip") \
       apt-get install --yes --no-install-recommends \
       # libxml2 seems to be a missing dependency of rocm-hip-runtime
@@ -121,6 +133,7 @@ USER ci:ci
 WORKDIR /data
 
 COPY spack-env /data/spack-env
+COPY spack-repo /data/spack-repo
 RUN git clone --branch v1.2.0 --depth 1 https://github.com/spack/spack.git \
  && . /data/spack/share/spack/setup-env.sh \
  && spack env create ddc /data/spack-env/spack-${BACKEND}.yaml \

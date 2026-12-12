@@ -229,7 +229,7 @@ jobs:
             c_compiler: 'hipcc'
             cxx_compiler: 'hipcc'
             ddc_extra_cxx_flags: ''
-            simulated_gpu: 'amd/mi250x'  # amdgpu_target=gfx90a in docker/latest/spack-env/spack-hip.yaml
+            simulated_gpu: 'amd/mi300x'  # amdgpu_target=gfx942 in docker/latest/spack-env/spack-hip.yaml
         cxx_version: ['20', '23']
         build_type:
           - cmake_build_type: 'Release'

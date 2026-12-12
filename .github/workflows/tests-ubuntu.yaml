@@ -326,7 +326,7 @@ jobs:
             then
               # The runners have no GPU: run the tests on a GPU simulated by pantheonsim, installed in the image by Spack.
               # --preload because the libraries Spack built carry a DT_RPATH to the real CUDA or ROCm libraries.
-              "$(spack --env ddc location --install-dir pantheonsim)/vgpu" run --gpu ${{matrix.backend.simulated_gpu}} --preload \
+              "$(spack --env ddc location --install-dir pantheonsim)/vgpu" run --gpu ${{matrix.backend.simulated_gpu}} \
                 ctest --test-dir build --output-on-failure --no-tests=error --timeout 300 --output-junit tests.xml
               cp build/tests.xml .
             fi
